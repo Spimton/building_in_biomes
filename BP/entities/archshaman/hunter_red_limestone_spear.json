@@ -21,6 +21,11 @@
 					"use_motion_prediction_hints": true
 				}
 			},
+			"minecraft:type_family": {
+				"family": [
+					"spimton:halo_reflect"
+				]
+			},
 			"minecraft:entity_sensor": {
 				"event": "spimton:give",
 				"event_filters": {

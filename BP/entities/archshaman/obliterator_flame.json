@@ -13,6 +13,11 @@
                 "width": 0.25,
                 "height": 0.25
             },
+            "minecraft:type_family": {
+                "family": [
+                    "spimton:halo_reflect"
+                ]
+            },
             "minecraft:projectile": {
                 "on_hit": {
                     "remove_on_hit": {},

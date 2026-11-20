@@ -43,7 +43,8 @@
 			},
 			"particle_effects": {
 				"spell": "minecraft:trial_omen_ambient",
-				"shoot": "minecraft:knockback_roar_particle"
+				"shoot": "minecraft:knockback_roar_particle",
+				"hammer_charge": "spimton:hammer_charge"
 			},
 			"render_controllers": [
 				"controller.render.juandice"

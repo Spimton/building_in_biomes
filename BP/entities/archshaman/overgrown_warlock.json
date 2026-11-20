@@ -98,6 +98,7 @@
 					"undead",
 					"monster",
 					"mob",
+					"spimton:archshaman_consumable",
 					"spimton:archshaman"
 				]
 			},
@@ -160,7 +161,7 @@
 				"probability": 0.02
 			},
 			"minecraft:behavior.hurt_by_target": {
-				"priority": 1
+				"priority": 9
 			},
 			"minecraft:physics": {},
 			"minecraft:pushable": {

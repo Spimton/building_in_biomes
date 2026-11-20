@@ -31,6 +31,23 @@
 					"client_sync": true,
 					"default": false,
 					"type": "bool"
+				},
+				"spimton:fire_armor_visible": {
+					"client_sync": true,
+					"default": false,
+					"type": "bool"
+				},
+				"spimton:casting_mode": {
+					"client_sync": false,
+					"type": "enum",
+					"default": "none",
+					"values": [
+						"none",
+						"minion",
+						"shooter",
+						"spells",
+						"spiral"
+					]
 				}
 			}
 		},
@@ -132,6 +149,9 @@
 				}
 			},
 			"spimton:roor": {
+				"minecraft:mark_variant": {
+					"value": 1
+				},
 				"minecraft:behavior.knockback_roar": {
 					"attack_time": 0.5,
 					"duration": 1,
@@ -241,6 +261,9 @@
 				}
 			},
 			"spimton:shootah": {
+				"minecraft:mark_variant": {
+					"value": 0
+				},
 				"minecraft:shooter": {
 					"def": "spimton:fireball_friendly"
 				},
@@ -296,14 +319,17 @@
 			"spimton:gooners": {
 				"minecraft:timer": {
 					"looping": true,
-					"time": 5,
+					"time": 14,
 					"time_down_event": {
 						"filters": {
 							"test": "has_target"
 						},
 						"target": "self",
-						"event": "spimton:change"
+						"event": "spimton:change_gooners"
 					}
+				},
+				"minecraft:mark_variant": {
+					"value": 1
 				},
 				"minecraft:behavior.summon_entity": {
 					"priority": 1,
@@ -315,7 +341,7 @@
 							},
 							"min_activation_range": 1,
 							"max_activation_range": 50,
-							"cooldown_time": 3,
+							"cooldown_time": 5,
 							"weight": 3,
 							"cast_duration": 2,
 							"particle_color": "#ff1cef12", //FIXED
@@ -326,7 +352,7 @@
 									"target": "self",
 									"base_delay": 0.15,
 									"delay_per_summon": 0,
-									"num_entities_spawned": 3,
+									"num_entities_spawned": 4,
 									"entity_type": "spimton:overgrown_warlock",
 									"size": 2,
 									"entity_lifespan": 30
@@ -340,7 +366,7 @@
 							},
 							"min_activation_range": 1,
 							"max_activation_range": 50,
-							"cooldown_time": 3,
+							"cooldown_time": 5,
 							"weight": 3,
 							"cast_duration": 2,
 							"particle_color": "#ffabef12", //FIXED
@@ -373,7 +399,7 @@
 							},
 							"min_activation_range": 1,
 							"max_activation_range": 50,
-							"cooldown_time": 1,
+							"cooldown_time": 5,
 							"weight": 2,
 							"cast_duration": 2,
 							"particle_color": "#ffedef12", //FIXED
@@ -399,7 +425,7 @@
 							},
 							"min_activation_range": 1,
 							"max_activation_range": 50,
-							"cooldown_time": 3,
+							"cooldown_time": 5,
 							"weight": 3,
 							"cast_duration": 2,
 							"particle_color": "#FF7E1027", //FIXED
@@ -1640,6 +1666,9 @@
 						}
 					]
 				},
+				"minecraft:mark_variant": {
+					"value": 0
+				},
 				"minecraft:timer": {
 					"looping": true,
 					"time": 25,
@@ -1807,7 +1836,7 @@
 				"probability": 0.02
 			},
 			"minecraft:behavior.hurt_by_target": {
-				"priority": 1
+				"priority": 9
 			},
 			"minecraft:physics": {},
 			"minecraft:pushable": {
@@ -1875,7 +1904,7 @@
 						"title @a[r=30] actionbar The Archshaman §mboiled§r the water! Made in Heaven cooldown increased!",
 						"fill ~10 ~-3 ~10 ~-10 ~25 ~-10 air replace water",
 						"fill ~10 ~-3 ~10 ~-10 ~25 ~-10 air replace flowing_water",
-						"scoreboard players add @s mih_treshold 50"
+						"scoreboard players add @s mih_treshold 20"
 					]
 				}
 			},
@@ -1892,8 +1921,8 @@
 						"scoreboard objectives add mih_treshold dummy",
 						"scoreboard objectives add mih_time dummy",
 						"scoreboard players set @s mih_treshold 900",
-						"scoreboard players set @s mih_time 0",
-						"scoreboard objectives add modearch dummy"
+						"scoreboard players set @s mih_time 0"
+						//	"scoreboard objectives add modearch dummy"
 					]
 				},
 				"trigger": "spimton:change"
@@ -1907,6 +1936,9 @@
 					],
 					"target": "self"
 				}
+			},
+			"spimton:change_gooners": {
+				"trigger": "spimton:change"
 			},
 			"spimton:change": {
 				"add": {
@@ -1997,21 +2029,34 @@
 						"randomize": [
 							{
 								"filters": {
-									"test": "target_distance",
-									"value": 10,
-									"operator": ">="
+									"all_of": [
+										{
+											"test": "target_distance",
+											"value": 10,
+											"operator": ">="
+										},
+										{
+											"test": "enum_property",
+											"domain": "spimton:casting_mode",
+											"operator": "!=",
+											"value": "shooter"
+										}
+									]
 								},
 								"add": {
 									"component_groups": [
 										"spimton:shootah"
 									]
 								},
+								"set_property": {
+									"spimton:casting_mode": "shooter"
+								},
 								"queue_command": {
 									"command": [
 										"function mob/overgrown/dialog_doom",
-										"playanimation @s animation.archshaman.casting none 5",
-										"execute as @e[type=spimton:solar_flare] run event entity @s spimton:heal",
-										"scoreboard players set @s modearch 1"
+										"playanimation @s animation.archshaman.casting none 5"
+										//"execute as @e[type=spimton:solar_flare] run event entity @s spimton:heal",
+										//"scoreboard players set @s modearch 1"
 									],
 									"target": "self"
 								},
@@ -2027,6 +2072,12 @@
 											"domain": "spimton:phase"
 										},
 										{
+											"test": "enum_property",
+											"domain": "spimton:casting_mode",
+											"operator": "!=",
+											"value": "spiral"
+										},
+										{
 											"test": "on_ground",
 											"subject": "target"
 										}
@@ -2037,13 +2088,16 @@
 										"spimton:spiral"
 									]
 								},
+								"set_property": {
+									"spimton:casting_mode": "spiral"
+								},
 								"queue_command": {
 									"command": [
 										"effect @s slowness 5 9 true",
 										"function mob/overgrown/dialog_doom",
-										"playanimation @s animation.archshaman.casting none 5",
-										"execute as @e[type=spimton:solar_flare] run event entity @s spimton:heal",
-										"scoreboard players set @s modearch 1"
+										"playanimation @s animation.archshaman.casting none 5"
+										//"execute as @e[type=spimton:solar_flare] run event entity @s spimton:heal",
+										//"scoreboard players set @s modearch 1"
 									],
 									"target": "self"
 								},
@@ -2055,26 +2109,44 @@
 										"spimton:summonahh"
 									]
 								},
+								"set_property": {
+									"spimton:casting_mode": "spells"
+								},
+								"filters": {
+									"test": "enum_property",
+									"domain": "spimton:casting_mode",
+									"operator": "!=",
+									"value": "spells"
+								},
 								"queue_command": {
 									"command": [
-										"execute if entity @s[scores={modearch=1}] run function mob/overgrown/dialog_spamm",
-										"execute if entity @s[scores={modearch=1}] run scoreboard players set @s modearch 0",
-										"execute as @e[type=spimton:overgrown_skirmisher] run event entity @s spimton:heal",
-										"execute as @e[type=spimton:overgrown_warlock] run event entity @s spimton:heal",
-										"kill @e[type=spimton:overgrown_skirmisher]",
+										"function mob/overgrown/dialog_spamm"
+										//"execute if entity @s[scores={modearch=1}] run scoreboard players set @s modearch 0"
+										/*"execute as @e[type=spimton:overgrown_skirmisher] run event entity @s spimton:heal",
+										"execute as @e[type=spimton:overgrown_warlock] run event entity @s spimton:heal",*/
+										/*"kill @e[type=spimton:overgrown_skirmisher]",
 										"kill @e[type=spimton:overgrown_warlock]",
 										"kill @e[type=spimton:overgrown_hunter]",
-										"kill @e[type=spimton:overgrown_arsonist]"
+										"kill @e[type=spimton:overgrown_arsonist]"*/
 									],
 									"target": "self"
 								},
 								"weight": 7
 							},
 							{
+								"filters": {
+									"test": "enum_property",
+									"domain": "spimton:casting_mode",
+									"operator": "!=",
+									"value": "minion"
+								},
 								"add": {
 									"component_groups": [
 										"spimton:gooners"
 									]
+								},
+								"set_property": {
+									"spimton:casting_mode": "minion"
 								},
 								"queue_command": {
 									"command": [
@@ -2179,6 +2251,16 @@
 			"spimton:hasnt_armor": {
 				"set_property": {
 					"spimton:armor_visible": false
+				}
+			},
+			"spimton:has_fire_armor": {
+				"set_property": {
+					"spimton:fire_armor_visible": true
+				}
+			},
+			"spimton:hasnt_fire_armor": {
+				"set_property": {
+					"spimton:fire_armor_visible": false
 				}
 			},
 			"spimton:start_spiral": {

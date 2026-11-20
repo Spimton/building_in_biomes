@@ -21,6 +21,11 @@
 						0,
 						3
 					]
+				},
+				"spimton:has_armor": {
+					"client_sync": true,
+					"type": "bool",
+					"default": false
 				}
 			},
 			"animations": {
@@ -114,6 +119,98 @@
 						"event": "spimton:tyre",
 						"filters": {
 							"test": "has_target"
+						}
+					}
+				}
+			},
+			"spimton:minefield": {
+				"minecraft:mark_variant": {
+					"value": 0
+				},
+				"minecraft:timer": {
+					"looping": true,
+					"time": 8,
+					"time_down_event": {
+						"event": "spimton:tyre",
+						"filters": {
+							"test": "has_target"
+						}
+					}
+				},
+				"minecraft:behavior.timer_flag_1": {
+					"cooldown_range": 3.5,
+					"priority": 1,
+					"duration_range": 7.5,
+					"on_end": {
+						"event": "spimton:minefield_start",
+						"filters": {
+							"all_of": [
+								{
+									"test": "has_target",
+									"subject": "self",
+									"value": true
+								},
+								{
+									"test": "is_mark_variant",
+									"subject": "self",
+									"operator": "!=",
+									"value": 2
+								}
+							]
+						}
+					},
+					"on_start": {
+						"event": "spimton:minefield_event",
+						"filters": {
+							"test": "has_target",
+							"subject": "self",
+							"value": true
+						}
+					}
+				}
+			},
+			"spimton:hammertime": {
+				"minecraft:mark_variant": {
+					"value": 0
+				},
+				"minecraft:timer": {
+					"looping": true,
+					"time": 10,
+					"time_down_event": {
+						"event": "spimton:tyre",
+						"filters": {
+							"test": "has_target"
+						}
+					}
+				},
+				"minecraft:behavior.timer_flag_1": {
+					"cooldown_range": 0.8,
+					"priority": 1,
+					"duration_range": 0.67,
+					"on_end": {
+						"event": "spimton:hammers_throw",
+						"filters": {
+							"all_of": [
+								{
+									"test": "has_target",
+									"subject": "self",
+									"value": true
+								},
+								{
+									"test": "is_mark_variant",
+									"subject": "self",
+									"operator": "!=",
+									"value": 2
+								}
+							]
+						}
+					},
+					"on_start": {
+						"event": "spimton:hammers_charge",
+						"filters": {
+							"test": "has_target",
+							"subject": "self",
+							"value": true
 						}
 					}
 				}
@@ -244,8 +341,7 @@
 							"cast_duration": 1,
 							"do_casting": true,
 							"weight": 1,
-							"max_activation_range": 32,
-							"min_activation_range": 1,
+							"min_activation_range": 4,
 							"cooldown_time": 1.1225,
 							"sequence": [
 								{
@@ -272,6 +368,36 @@
 									"base_delay": 1.5,
 									"entity_type": "lightning_bolt",
 									"target": "target",
+									"shape": "circle",
+									"size": 3,
+									"delay_per_summon": 0,
+									"num_entities_spawned": 9,
+									"entity_lifespan": 2
+								}
+							]
+						},
+						{
+							"cast_duration": 1,
+							"do_casting": true,
+							"weight": 1,
+							"max_activation_range": 4,
+							"cooldown_time": 1.1225,
+							"sequence": [
+								{
+									"base_delay": 0,
+									"entity_type": "spimton:blitzer",
+									"summon_event": "spimton:near",
+									"target": "self",
+									"shape": "circle",
+									"size": 1,
+									"delay_per_summon": 0.05,
+									"num_entities_spawned": 1,
+									"entity_lifespan": -1
+								},
+								{
+									"base_delay": 1.5,
+									"entity_type": "lightning_bolt",
+									"target": "self",
 									"shape": "circle",
 									"size": 3,
 									"delay_per_summon": 0,
@@ -637,6 +763,45 @@
 									"target": "target"
 								},
 								"trigger": "spimton:fly"
+							},
+							/*
+
+							BELOW HH
+
+							*/
+							{
+								"filters": {
+									"all_of": [
+										{
+											"test": "target_distance",
+											"value": 4,
+											"operator": ">="
+										},
+										{
+											"test": "target_distance",
+											"value": 20,
+											"operator": "<="
+										},
+										{
+											"test": "actor_health",
+											"value": 125,
+											"operator": "<"
+										}
+									]
+								},
+								"weight": 2,
+								"add": {
+									"component_groups": [
+										"spimton:hammertime"
+									]
+								},
+								"queue_command": {
+									"command": [
+										"function mob/juandice/dialog_hammertime"
+									],
+									"target": "target"
+								},
+								"trigger": "spimton:column"
 							}
 						]
 					},
@@ -772,6 +937,68 @@
 									"target": "target"
 								},
 								"trigger": "spimton:column"
+							},
+							/*
+
+							BELOW HH
+
+							*/
+							{
+								"filters": {
+									"all_of": [
+										{
+											"test": "target_distance",
+											"value": 8,
+											"operator": ">="
+										},
+										{
+											"test": "actor_health",
+											"value": 125,
+											"operator": "<"
+										}
+									]
+								},
+								"weight": 2,
+								"add": {
+									"component_groups": [
+										"spimton:minefield"
+									]
+								},
+								"trigger": "spimton:minefield_start"
+							},
+							{
+								"filters": {
+									"all_of": [
+										{
+											"test": "target_distance",
+											"value": 4,
+											"operator": ">="
+										},
+										{
+											"test": "target_distance",
+											"value": 20,
+											"operator": "<="
+										},
+										{
+											"test": "actor_health",
+											"value": 125,
+											"operator": "<"
+										}
+									]
+								},
+								"weight": 2,
+								"add": {
+									"component_groups": [
+										"spimton:hammertime"
+									]
+								},
+								"queue_command": {
+									"command": [
+										"function mob/juandice/dialog_hammertime"
+									],
+									"target": "target"
+								},
+								"trigger": "spimton:column"
 							}
 						]
 					}
@@ -788,13 +1015,15 @@
 				},
 				"remove": {
 					"component_groups": [
+						"spimton:minefield",
 						"spimton:summoner_deathlier",
 						"spimton:blitzard",
 						"spimton:heavensfallingdown",
 						"spimton:heavensfallingdown_b",
 						"spimton:rangedbay",
 						"spimton:rangedtesla_1",
-						"spimton:rangedtesla_2"
+						"spimton:rangedtesla_2",
+						"spimton:hammertime"
 					]
 				}
 			},
@@ -830,7 +1059,9 @@
 						"spimton:heavensfallingdown_b",
 						"spimton:rangedbay",
 						"spimton:rangedtesla_1",
-						"spimton:rangedtesla_2"
+						"spimton:rangedtesla_2",
+						"spimton:minefield",
+						"spimton:hammertime"
 					]
 				},
 				"queue_command": {
@@ -848,6 +1079,53 @@
 					"component_groups": [
 						"spimton:despawn"
 					]
+				}
+			},
+			/*
+
+			ABILITIES 
+
+			*/
+			"spimton:minefield_start": {
+				"queue_command": {
+					"command": [
+						"playanimation @s animation.champion.minefield",
+						"function mob/juandice/dialog_minefield"
+					]
+				}
+			},
+			"spimton:minefield_event": {
+				"queue_command": {
+					"command": [
+						"scriptevent spimton:champion_spiral_minefield spimton:boomball_smoler",
+						"particle spimton:justice_sun ~ ~6 ~"
+					],
+					"target": "self"
+				}
+			},
+			"spimton:melee": {
+				"queue_command": {
+					"command": [
+						"playanimation @s animation.champion.melee",
+						"scriptevent spimton:champion_melee"
+					]
+				}
+			},
+			"spimton:hammers_charge": {
+				"queue_command": {
+					"command": [
+						"playanimation @s animation.champion.hammertime"
+					]
+				}
+			},
+			"spimton:hammers_throw": {
+				"queue_command": {
+					"command": [
+						"playsound sfx.multisweep",
+						"execute as @s run blastfungus 15 spimton:justice_hammertime 0.88 4 60 spimton:null 45",
+						"execute as @s run blastfungus 7 spimton:justice_hammertime 0.88 4 40 spimton:null 5"
+					],
+					"target": "self"
 				}
 			}
 		}

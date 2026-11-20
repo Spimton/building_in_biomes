@@ -395,6 +395,14 @@
 			"category": "hostile",
 			"max_distance": 48,
 			"min_distance": 0
+		},
+		"sfx.multisweep": {
+			"sounds": [
+				"sounds/sfx/multisweep_1"
+			],
+			"category": "neutral",
+			"max_distance": 48,
+			"min_distance": 0
 		}
 	}
 }

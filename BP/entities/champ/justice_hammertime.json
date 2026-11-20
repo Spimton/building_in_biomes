@@ -1,0 +1,95 @@
+{
+	"format_version": "1.26.20",
+	"minecraft:entity": {
+		"description": {
+			"identifier": "spimton:justice_hammertime",
+			"is_spawnable": false,
+			"is_summonable": true,
+			"is_experimental": false
+		},
+		"component_groups": {
+			"spimton:desp": {
+				"minecraft:instant_despawn": {}
+			}
+		},
+		"components": {
+			"minecraft:collision_box": {
+				"width": 0.31,
+				"height": 0.31
+			},
+			"minecraft:variant": {
+				"value": 0
+			},
+			"minecraft:projectile": {
+				"on_hit": {
+					"impact_damage": {
+						"damage": [
+							20,
+							20
+						],
+						"destroy_on_hit": false,
+						"semi_random_diff_damage": true,
+						"should_bounce": true
+					},
+					"stick_in_ground": {}
+				},
+				"isolated_physics": true,
+				"multiple_targets": true,
+				"anchor": 1,
+				"power": 0.66,
+				"inertia": 1,
+				"gravity": 0.1225,
+				"uncertainty_base": 1,
+				"angle_offset": 0,
+				"offset": [
+					0,
+					-0.5,
+					-1
+				]
+			},
+			"minecraft:type_family": {
+				"family": [
+					"inanimate"
+				]
+			},
+			"minecraft:physics": {},
+			"minecraft:pushable_by_block": {},
+			"minecraft:conditional_bandwidth_optimization": {
+				"default_values": {
+					"max_optimized_distance": 80,
+					"max_dropped_ticks": 10,
+					"use_motion_prediction_hints": true
+				}
+			},
+			"minecraft:damage_sensor": {
+				"triggers": [
+					{
+						"cause": "all",
+						"deals_damage": "no"
+					}
+				]
+			}
+		},
+		"events": {
+			"spimton:null": {},
+			"spimton:hammertime": {
+				"queue_command": {
+					"command": [
+						"damage @e[family=!inanimate,type=!spimton:justice_champion,x=~-0.5,dx=1,y=~-28,dy=56,z=~-0.5,dz=1] 18 none",
+						"playsound item.trident.thunder",
+						"particle spimton:hammer_flash",
+						"event entity @s spimton:desp"
+					],
+					"target": "self"
+				}
+			},
+			"spimton:desp": {
+				"add": {
+					"component_groups": [
+						"spimton:desp"
+					]
+				}
+			}
+		}
+	}
+}

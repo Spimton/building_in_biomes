@@ -1,0 +1,34 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "spimton:justice_hammertime",
+			"min_engine_version": "1.10.0",
+			"materials": {
+				"default": "entity"
+			},
+			"textures": {
+				"default": "textures/entity/hammer_justice_player"
+			},
+			"geometry": {
+				"default": "geometry.justice_hammer"
+			},
+			"scripts": {
+				"animate": [
+					"idle"
+				],
+				"scale": "0.66"
+			},
+			"animations": {
+				"idle": "animation.justice_hammer.rote"
+			},
+			"particle_effects": {
+				"player_particle": "spimton:soul_trail",
+				"mob_particle": "spimton:soul_trail_mob"
+			},
+			"render_controllers": [
+				"controller.render.default"
+			]
+		}
+	}
+}

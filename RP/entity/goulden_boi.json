@@ -16,7 +16,7 @@
 				"spawn": "geometry.rune_geo"
 			},
 			"scripts": {
-				"scale": "0.9375",
+				"scale": "query.is_sheared ? 1.225 : 0.9375",
 				"animate": [
 					"controller_general",
 					"controller_move",
@@ -40,7 +40,7 @@
 				"controller.render.goulden_boi_rune"
 			],
 			"particle_effects": {
-				"rune": "minecraft:lava_particle"
+				"rune": "spimton:halo_flame"
 			},
 			"spawn_egg": {
 				"texture": "goulden_guard_egg"

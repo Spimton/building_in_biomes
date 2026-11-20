@@ -13,8 +13,8 @@
 					"fuse_length": 0,
 					"fuse_lit": true,
 					"power": 3,
-					"damage_scaling": 0.5,
-					"knockback_scaling": 1.225,
+					"damage_scaling": 1.225,
+					"knockback_scaling": 1.997,
 					"causes_fire": false,
 					"breaks_blocks": true,
 					"destroy_affected_by_griefing": true,
@@ -32,11 +32,11 @@
 						},
 						"impact_damage": {
 							"damage": [
-								10,
+								13,
 								9
 							],
 							"knockback": false,
-							"semi_random_diff_damage": false,
+							"semi_random_diff_damage": true,
 							"destroy_on_hit": true
 						}
 					},

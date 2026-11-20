@@ -93,7 +93,7 @@
             "geometry": "geometry.piper_buff",
             "part_visibility": [
                 {
-                    "*": true
+                    "*": "query.property('spimton:has_armor')"
                 }
             ],
             "materials": [

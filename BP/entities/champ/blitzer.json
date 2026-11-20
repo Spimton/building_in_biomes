@@ -54,10 +54,13 @@
 					"command": [
 						"tp @e[type=spimton:justice_champion,c=1] @s",
 						"tp @e[type=spimton:justice_champion_old,c=1] @s",
-						"tp @e[type=spimton:unbreakable_diamond,c=1] @s"
+						"tp @e[type=spimton:unbreakable_diamond,c=1] @s",
+						"event entity @s spimton:shine"
 					],
 					"target": "self"
-				},
+				}
+			},
+			"spimton:shine": {
 				"add": {
 					"component_groups": [
 						"spimton:shine"
@@ -69,6 +72,15 @@
 					"component_groups": [
 						"spimton:time"
 					]
+				}
+			},
+			"spimton:near": {
+				"queue_command": {
+					"command": [
+						"event entity @n[type=spimton:justice_champion] spimton:melee",
+						"event entity @s spimton:shine"
+					],
+					"target": "self"
 				}
 			}
 		}

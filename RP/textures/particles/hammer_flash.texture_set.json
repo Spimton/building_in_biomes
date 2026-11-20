@@ -1,0 +1,7 @@
+{
+	"format_version": "1.16.100",
+	"minecraft:texture_set": {
+		"color": "hammer_flash",
+		"metalness_emissive_roughness": "hammer_flash_mer"
+	}
+}

@@ -4,12 +4,12 @@ import { shootAroundHead } from "./weeper.js";
 
 
 
-function blastFungus(location, dimension, count, entity, speed, maxangle, triggerEvent) {
+function blastFungus(location, dimension, count, entity, speed, maxangle, triggerEvent, minAngle) {
     for (let i = 0; i < count; i++) {
         const yaw = Math.random() * Math.PI * 2;
 
         // 0–35° from straight up
-        const angle = Math.random() * (maxangle * Math.PI / 180);
+        const angle = (minAngle + Math.random() * (maxangle - minAngle)) * Math.PI / 180;
 
         const x = Math.sin(angle) * Math.cos(yaw);
         const y = Math.cos(angle);
@@ -45,7 +45,8 @@ export function spiral(
     startAngle = 0,
     yOffset = 1.6,
     interval = 2,
-    yDirection = 0
+    yDirection = 0,
+    xOffset = 0
 ) {
     let angle = startAngle;
 
@@ -61,20 +62,25 @@ export function spiral(
             }
 
             const yaw = angle * Math.PI / 180;
+            const projDirection = {
+                x: -Math.sin(yaw) * xOffset,
+                y: yOffset,
+                z: Math.cos(yaw) * xOffset
+            }
 
             const arrow = entity.dimension.spawnEntity(
                 projectileId,
                 {
-                    x: entity.location.x,
+                    x: entity.location.x - Math.sin(yaw) * xOffset,
                     y: entity.location.y + yOffset,
-                    z: entity.location.z
+                    z: entity.location.z + Math.cos(yaw) * xOffset
                 }
             );
 
             const currentSpeed = speed + speedAdd;
             arrow.getComponent("projectile").owner = entity;
 
-            arrow.applyImpulse({
+            arrow.getComponent("projectile").shoot({
                 x: -Math.sin(yaw) * currentSpeed,
                 y: yDirection,
                 z: Math.cos(yaw) * currentSpeed
@@ -248,16 +254,22 @@ system.beforeEvents.startup.subscribe((event) => {
                 {
                     name: "triggerEvent",
                     type: CustomCommandParamType.String,
-                }
+                },
+                {
+                    name: "minAngle",
+                    type: CustomCommandParamType.Float,
+                },
             ]
         },
-        (origin, count, entityType, speed, yOffset, maxAngle, triggerEvent) => {
+        (origin, count, entityType, speed, yOffset, maxAngle, triggerEvent, minAngle) => {
 
             yOffset ??= 2.2;
 
             maxAngle ??= 50.0;
 
             triggerEvent ??= null;
+
+            minAngle ??= 0.0;
 
             const source = origin.sourceEntity;
 
@@ -275,7 +287,8 @@ system.beforeEvents.startup.subscribe((event) => {
                         entityType,
                         speed,
                         maxAngle,
-                        triggerEvent
+                        triggerEvent,
+                        minAngle
                     );
 
                 })
@@ -299,7 +312,8 @@ system.beforeEvents.startup.subscribe((event) => {
                         entityType,
                         speed,
                         maxAngle,
-                        triggerEvent
+                        triggerEvent,
+                        minAngle
                     );
 
                 })
@@ -433,6 +447,37 @@ system.afterEvents.scriptEventReceive.subscribe((data) => {
 
 
     }
+    if (id === "spimton:champion_spiral_minefield") {
+        if (!sourceEntity?.isValid) return;
+        const params = message.split(","); // scriptevent spimton:spreadshot
+        const player = sourceEntity;
+        const projectile = params[0] ?? "arrow";
+        /*const angle = Number(params[1] ?? 120)
+        const noproj = Number(params[2] ?? 5);
+        const speed = Number(params[3] ?? 1.997);sp
+        const tag = params[4] ?? false;*/
+        spiral(player, projectile, 14, 22.5, 0.44, 0.22, true, 0, 6, 5, -1, 1);
+        spiral(player, projectile, 14, 22.5, 0.44, 0.22, true, 90, 6, 5, -1, 1);
+        spiral(player, projectile, 14, 22.5, 0.44, 0.22, true, 180, 6, 5, -1, 1);
+        spiral(player, projectile, 14, 22.5, 0.44, 0.22, true, 270, 6, 5, -1, 1);
+
+
+    }
+    if (id === "spimton:champion_spiral_bombard") {
+        if (!sourceEntity?.isValid) return;
+        const params = message.split(","); // scriptevent spimton:spreadshot
+        const player = sourceEntity;
+        const projectile = params[0] ?? "arrow";
+        /*const angle = Number(params[1] ?? 120)
+        const noproj = Number(params[2] ?? 5);
+        const speed = Number(params[3] ?? 1.997);
+        const tag = params[4] ?? false;*/
+        spiral(player, projectile, 14, 60, 0.66, 0.33, true, 0, 1, 3, -1.66, 2);
+        spiral(player, projectile, 14, 60, 0.66, 0.33, true, 120, 1, 3, -1.66, 2);
+        spiral(player, projectile, 14, 60, 0.66, 0.33, true, 240, 1, 3, -1.66, 2);
+
+
+    }
     if (id === "spimton:emergency_remove") {
         if (!sourceEntity?.isValid) return;
         const Entityid = message;
@@ -527,16 +572,15 @@ system.afterEvents.scriptEventReceive.subscribe((data) => {
         })
         const phase = sourceEntity.getProperty("spimton:phase");
         if (phase == 2) {
-            spiral(sourceEntity, "spimton:fireball_unfriendly", 70, 2, 1.225, 0, true, 0, 2.25, 2.5)
-            spiral(sourceEntity, "spimton:fireball_unfriendly", 70, 2, 1.225, 0, true, 90, 2.25, 2.5)
-            spiral(sourceEntity, "spimton:fireball_unfriendly", 70, 2, 1.225, 0, true, 180, 2.25, 2.5)
-            spiral(sourceEntity, "spimton:fireball_unfriendly", 70, 2, 1.225, 0, true, 270, 2.25, 2.5)
+            spiral(sourceEntity, "spimton:fireball_unfriendly", 70, 4, 1.225, 0, true, 0, 1.66, 2.5, 0, 1)
+            spiral(sourceEntity, "spimton:fireball_unfriendly", 70, 4, 1.225, 0, true, 120, 1.66, 2.5, 0, 1)
+            spiral(sourceEntity, "spimton:fireball_unfriendly", 70, 4, 1.225, 0, true, 240, 1.66, 2.5, 0, 1)
         }
         else if (phase == 3) {
-            spiral(sourceEntity, "spimton:fireball_unfriendly", 70, 4, 1.225, 0, true, 0, 2.25, 2.5)
-            spiral(sourceEntity, "spimton:fireball_unfriendly", 70, 4, 1.225, 0, true, 90, 2.25, 2.5)
-            spiral(sourceEntity, "spimton:fireball_unfriendly", 70, 4, 1.225, 0, true, 180, 2.25, 2.5)
-            spiral(sourceEntity, "spimton:fireball_unfriendly", 70, 4, 1.225, 0, true, 270, 2.25, 2.5)
+            spiral(sourceEntity, "spimton:fireball_unfriendly", 70, 4, 1.225, 0, true, 0, 1.66, 2.5, 0, 1)
+            spiral(sourceEntity, "spimton:fireball_unfriendly", 70, 4, 1.225, 0, true, 90, 1.66, 2.5, 0, 1)
+            spiral(sourceEntity, "spimton:fireball_unfriendly", 70, 4, 1.225, 0, true, 180, 1.66, 2.5, 0, 1)
+            spiral(sourceEntity, "spimton:fireball_unfriendly", 70, 4, 1.225, 0, true, 270, 1.66, 2.5, 0, 1)
         }
         else { }
     }

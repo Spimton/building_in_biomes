@@ -975,6 +975,14 @@
                     "hurt": "mob.blaze.hit",
                     "death": "mob.blaze.death"
                 }
+            },
+            "spimton:boomball_smoler": {
+                "pitch": 1,
+                "volume": 1,
+                "events": {
+                    "hurt": "respawn_anchor.deplete",
+                    "death": "respawn_anchor.deplete"
+                }
             }
         }
     },

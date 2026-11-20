@@ -49,8 +49,12 @@
 				}
 			},
 			"particle_effects": {
-				"1.0": {
-					"locator": "3",
+				"0.0": {
+					"locator": "particle",
+					"effect": "rune"
+				},
+				"0.5": {
+					"locator": "particle",
 					"effect": "rune"
 				}
 			}

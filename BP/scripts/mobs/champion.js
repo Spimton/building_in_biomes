@@ -31,3 +31,19 @@ export function resolveRangedDamage(damage, distance, Config) {
     console.warn("§cOld Damage: ", damage, " §aNew Damage: ", newDamage, " §1Distance: ", distance, "§r")
     return newDamage;
 }
+
+world.afterEvents.projectileHitBlock.subscribe(data => {
+    const { projectile, location, hitVector } = data;
+    if (projectile.typeId === "spimton:justice_hammertime") {
+
+        projectile.triggerEvent("spimton:hammertime");
+
+        /* else {
+             projectile.getComponent("projectile").shoot({
+                 x: hitVector.x,
+                 z: hitVector.z,
+                 y: -hitVector.y
+             })
+         }*/
+    }
+})

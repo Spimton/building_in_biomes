@@ -20,6 +20,11 @@
 						0,
 						3
 					]
+				},
+				"spimton:has_armor": {
+					"client_sync": true,
+					"type": "bool",
+					"default": true
 				}
 			},
 			"animations": {

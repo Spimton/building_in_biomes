@@ -41,8 +41,8 @@
 					},
 					"impact_damage": {
 						"damage": [
-							16,
-							12
+							20,
+							16
 						],
 						"semi_random_diff_damage": true,
 						"should_bounce": false
@@ -52,7 +52,7 @@
 				"anchor": 1,
 				"power": 1,
 				"inertia": 1,
-				"gravity": 0.0066,
+				"gravity": 0.001225,
 				"uncertainty_base": 1,
 				"angle_offset": 0,
 				"offset": [

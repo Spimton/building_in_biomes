@@ -36,7 +36,8 @@
 			"minecraft:type_family": {
 				"family": [
 					"spimton:archshaman",
-					"inanimate"
+					"inanimate",
+					"spimton:halo_reflect"
 				]
 			},
 			"minecraft:projectile": {
@@ -59,7 +60,7 @@
 					}
 				},
 				"power": 1.6,
-				"gravity": 0.04,
+				"gravity": 0.01225,
 				"inertia": 1,
 				"liquid_inertia": 1,
 				"uncertainty_base": 19.97,
