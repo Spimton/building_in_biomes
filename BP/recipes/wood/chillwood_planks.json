@@ -9,8 +9,7 @@
         ],
         "ingredients": [
             {
-                "item": "spimton:chillwood_log",
-                "count": 1
+                "item": "spimton:chillwood_log"
             }
         ],
         "unlock": [

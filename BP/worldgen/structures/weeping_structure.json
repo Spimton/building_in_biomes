@@ -8,11 +8,11 @@
     "terrain_adaptation": "beard_thin",
     "start_pool": "spimton:weepercastle_start",
     "max_depth": 12,
-    "liquid_settings": "apply_waterlogging",
+    "liquid_settings": "ignore_waterlogging",
     "start_height": {
       "type": "constant",
       "value": {
-        "absolute": -6
+        "absolute": -4
       }
     },
     "biome_filters": [
@@ -20,11 +20,7 @@
         "all_of": [
           {
             "test": "has_biome_tag",
-            "value": "roofed"
-          },
-          {
-            "test": "has_biome_tag",
-            "value": "forest"
+            "value": "pale_garden"
           }
         ]
       }

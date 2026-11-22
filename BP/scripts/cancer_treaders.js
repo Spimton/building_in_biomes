@@ -75,7 +75,9 @@ system.beforeEvents.startup.subscribe(({ blockComponentRegistry }) => {
                     )
                 )
                 console.warn("T Fill")
-                entity.applyKnockback({ x: entity.getViewDirection().x * 4, z: entity.getViewDirection().z * 4 }, fall * 0.5)
+                const Yknock = fall * 0.5 > 5 ? 5 : fall * 0.5;
+                console.warn(Yknock)
+                entity.applyKnockback({ x: entity.getViewDirection().x * 4, z: entity.getViewDirection().z * 4 }, Yknock)
                 console.warn("T KD")
                 event.block.dimension.spawnParticle("minecraft:wind_explosion_emitter", event.block.center())
                 console.warn("T XP lode")

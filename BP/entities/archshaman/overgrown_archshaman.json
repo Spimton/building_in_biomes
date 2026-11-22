@@ -1866,21 +1866,21 @@
 				]
 			},
 			"spimton:try_randomize_33": {
-				"trigger": "spimton:try_randomize",
+				//"trigger": "spimton:try_randomize",
 				"queue_command": {
 					"target": "self",
 					"command": "effect @s resistance 1 2 true"
 				}
 			},
 			"spimton:try_randomize_23": {
-				"trigger": "spimton:try_randomize",
+				//"trigger": "spimton:try_randomize",
 				"queue_command": {
 					"target": "self",
 					"command": "effect @s resistance 1 3 true"
 				}
 			},
 			"spimton:try_randomize_13": {
-				"trigger": "spimton:try_randomize",
+				//	"trigger": "spimton:try_randomize",
 				"queue_command": {
 					"target": "self",
 					"command": "effect @s resistance 1 4 true"

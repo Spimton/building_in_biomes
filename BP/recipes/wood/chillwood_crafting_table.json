@@ -2,14 +2,14 @@
     "format_version": "1.21.100",
     "minecraft:recipe_shaped": {
         "description": {
-            "identifier": "spimton:spimton_stick"
+            "identifier": "spimton:chillwood_crafting_table"
         },
         "tags": [
             "crafting_table"
         ],
         "pattern": [
-            "#",
-            "#"
+            "##",
+            "##"
         ],
         "assume_symmetry": true,
         "key": {
@@ -21,8 +21,8 @@
             "context": "PlayerHasManyItems"
         },
         "result": {
-            "item": "stick",
-            "count": 4
+            "item": "crafting_table",
+            "count": 1
         }
     }
 }

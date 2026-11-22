@@ -4,7 +4,7 @@
         "description": {
             "identifier": "spimton:chillwood_trampoline",
             "menu_category": {
-                "category": "construction",
+                "category": "items",
                 "group": "minecraft:itemGroup.name.pressurePlate"
             },
             "states": {
