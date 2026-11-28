@@ -1,0 +1,90 @@
+{
+    "format_version": "1.21.100",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "spimton:dedododo_dedadada_proj",
+            "is_spawnable": false,
+            "is_summonable": true,
+            "is_experimental": false
+        },
+        "component_groups": {
+            "spimton:desp": {
+                "minecraft:transformation": {
+                    "into": "spimton:dedododo_dedadada",
+                    "delay": 0
+                }
+            }
+        },
+        "components": {
+            "minecraft:projectile": {
+                "on_hit": {
+                    "impact_damage": {
+                        "should_bounce": true,
+                        "damage": 6
+                    }
+                },
+                "power": 1,
+                "gravity": 0.03,
+                "angle_offset": 0.0
+            },
+            "minecraft:environment_sensor": {
+                "triggers": {
+                    "event": "spimton:tform",
+                    "target": "self",
+                    "filters": {
+                        "test": "on_ground"
+                    }
+                }
+            },
+            "minecraft:conditional_bandwidth_optimization": {},
+            "minecraft:type_family": {
+                "family": [
+                    "juandice",
+                    "inanimate"
+                ]
+            },
+            "minecraft:cannot_be_attacked": {},
+            "minecraft:variant": {
+                "value": 0
+            },
+            "minecraft:collision_box": {
+                "width": 0.3,
+                "height": 0.3
+            },
+            "minecraft:health": {
+                "value": 8,
+                "max": 8
+            },
+            "minecraft:damage_sensor": {
+                "triggers": [
+                    {
+                        "cause": "all",
+                        "deals_damage": "no_but_side_effects_apply"
+                    }
+                ]
+            },
+            "minecraft:movement.basic": {},
+            "minecraft:jump.static": {},
+            "minecraft:follow_range": {
+                "value": 64
+            },
+            "minecraft:behavior.hurt_by_target": {
+                "priority": 1
+            },
+            "minecraft:physics": {},
+            "minecraft:pushable": {
+                "is_pushable": true,
+                "is_pushable_by_piston": true
+            }
+        },
+        "events": {
+            "spimton:tform": {
+                "add": {
+                    "component_groups": [
+                        "spimton:desp"
+                    ]
+                }
+            }
+        }
+    }
+}

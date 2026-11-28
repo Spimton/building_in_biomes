@@ -1,4 +1,4 @@
-import { world, system, DimensionTypes } from '@minecraft/server'
+import { world, system, DimensionTypes, EquipmentSlot } from '@minecraft/server'
 import { ConfigEntity } from "../CONFIG.js";
 import { spiral, shootSpread } from "./projectiles.js";
 import { ChampConfig, resolveRangedDamage } from "./champion.js";
@@ -698,7 +698,8 @@ world.beforeEvents.entityHurt.subscribe((event) => {
 
         );
         event.damage = resolveRangedDamage(event.damage, distance, ChampConfig);
-    }
+    };
+
 });
 
 

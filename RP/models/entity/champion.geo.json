@@ -1,16 +1,16 @@
 {
-	"format_version": "1.12.0",
+	"format_version": "1.21.0",
 	"minecraft:geometry": [
 		{
 			"description": {
-				"identifier": "geometry.champion",
+				"identifier": "geometry.old_champion",
 				"texture_width": 128,
 				"texture_height": 128,
-				"visible_bounds_width": 3,
-				"visible_bounds_height": 4.5,
+				"visible_bounds_width": 6,
+				"visible_bounds_height": 7.5,
 				"visible_bounds_offset": [
 					0,
-					1.75,
+					3.25,
 					0
 				]
 			},
@@ -45,15 +45,10 @@
 						43,
 						-0.5
 					],
-					"rotation": [
-						0,
-						-90,
-						0
-					],
 					"cubes": [
 						{
 							"origin": [
-								-9,
+								-10,
 								42.5,
 								-7
 							],
@@ -61,6 +56,16 @@
 								13,
 								13,
 								13
+							],
+							"pivot": [
+								-3,
+								42,
+								0
+							],
+							"rotation": [
+								0,
+								-90,
+								0
 							],
 							"uv": {
 								"north": {
@@ -115,13 +120,14 @@
 								},
 								"down": {
 									"uv": [
-										41,
-										26
+										54,
+										13
 									],
 									"uv_size": [
-										13,
-										-13
-									]
+										-13,
+										13
+									],
+									"uv_rotation": 90
 								}
 							}
 						},
@@ -767,7 +773,93 @@
 									]
 								}
 							}
-						},
+						}
+					]
+				},
+				{
+					"name": "skirt",
+					"parent": "bb_main",
+					"pivot": [
+						-2,
+						22,
+						0
+					],
+					"cubes": [
+						{
+							"origin": [
+								1.5,
+								20,
+								-1.5
+							],
+							"size": [
+								0.25,
+								3,
+								3
+							],
+							"uv": {
+								"north": {
+									"uv": [
+										19,
+										27
+									],
+									"uv_size": [
+										0.25,
+										3
+									]
+								},
+								"south": {
+									"uv": [
+										19,
+										27
+									],
+									"uv_size": [
+										0.25,
+										3
+									]
+								},
+								"west": {
+									"uv": [
+										19,
+										27
+									],
+									"uv_size": [
+										3,
+										3
+									]
+								},
+								"up": {
+									"uv": [
+										19,
+										27
+									],
+									"uv_size": [
+										0.25,
+										3
+									]
+								},
+								"down": {
+									"uv": [
+										19.25,
+										30
+									],
+									"uv_size": [
+										-0.25,
+										-3
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "skirt1",
+					"parent": "skirt",
+					"pivot": [
+						-2.75,
+						22,
+						-3
+					],
+					"cubes": [
 						{
 							"origin": [
 								-6.5,
@@ -777,26 +869,71 @@
 							"size": [
 								8,
 								20,
-								15
+								8
 							],
 							"uv": {
 								"north": {
 									"uv": [
 										41,
-										26
+										27
+									],
+									"uv_size": [
+										8,
+										19
+									]
+								},
+								"east": {
+									"uv": [
+										7,
+										0
 									],
 									"uv_size": [
 										8,
 										20
 									]
 								},
+								"west": {
+									"uv": [
+										15,
+										0
+									],
+									"uv_size": [
+										8,
+										20
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "skirt2",
+					"parent": "skirt",
+					"pivot": [
+						-2.25,
+						22,
+						4
+					],
+					"cubes": [
+						{
+							"origin": [
+								-6.5,
+								4,
+								-0.5
+							],
+							"size": [
+								8,
+								20,
+								8
+							],
+							"uv": {
 								"east": {
 									"uv": [
 										0,
 										0
 									],
 									"uv_size": [
-										15,
+										8,
 										20
 									]
 								},
@@ -812,32 +949,12 @@
 								},
 								"west": {
 									"uv": [
-										15,
+										22,
 										0
 									],
 									"uv_size": [
-										15,
+										8,
 										20
-									]
-								},
-								"up": {
-									"uv": [
-										75,
-										24
-									],
-									"uv_size": [
-										8,
-										15
-									]
-								},
-								"down": {
-									"uv": [
-										0,
-										91
-									],
-									"uv_size": [
-										8,
-										-15
 									]
 								}
 							}
@@ -868,7 +985,7 @@
 								"north": {
 									"uv": [
 										54,
-										0
+										22
 									],
 									"uv_size": [
 										7,
@@ -917,8 +1034,8 @@
 								},
 								"down": {
 									"uv": [
-										76,
-										94
+										83,
+										39
 									],
 									"uv_size": [
 										7,

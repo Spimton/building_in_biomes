@@ -983,6 +983,14 @@
                     "hurt": "respawn_anchor.deplete",
                     "death": "respawn_anchor.deplete"
                 }
+            },
+            "spimton:dedododo_dedadada": {
+                "pitch": 1,
+                "volume": 1,
+                "events": {
+                    "hurt": "mob.armor_stand.hit",
+                    "death": "mob.armor_stand.break"
+                }
             }
         }
     },

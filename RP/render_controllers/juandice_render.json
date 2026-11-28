@@ -131,6 +131,22 @@
             "textures": [
                 "Array.textures[query.variant]"
             ]
+        },
+        "controller.render.dedodododedadada": {
+            "geometry": "Geometry.default",
+            "part_visibility": [
+                {
+                    "*": "query.mark_variant == 1"
+                }
+            ],
+            "materials": [
+                {
+                    "*": "Material.default"
+                }
+            ],
+            "textures": [
+                "Texture.default"
+            ]
         }
     }
 }

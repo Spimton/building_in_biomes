@@ -1,0 +1,67 @@
+{
+	"format_version": "1.21.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.dedodododedadada",
+				"texture_width": 16,
+				"texture_height": 16,
+				"visible_bounds_width": 2,
+				"visible_bounds_height": 1.5,
+				"visible_bounds_offset": [0, 0.25, 0]
+			},
+			"bones": [
+				{
+					"name": "body",
+					"pivot": [0, 0, 0],
+					"cubes": [
+						{
+							"origin": [-7, 0, -2],
+							"size": [14, 1, 4],
+							"uv": {
+								"east": {"uv": [15, 12], "uv_size": [1, 4], "uv_rotation": 90},
+								"west": {"uv": [15, 12], "uv_size": [1, 4], "uv_rotation": 90},
+								"up": {"uv": [14, 9], "uv_size": [-14, -4]},
+								"down": {"uv": [14, 9], "uv_size": [-14, -4]}
+							}
+						},
+						{
+							"origin": [-7, 5, -2],
+							"size": [14, 1, 4],
+							"uv": {
+								"east": {"uv": [15, 12], "uv_size": [1, 4], "uv_rotation": 90},
+								"west": {"uv": [15, 12], "uv_size": [1, 4], "uv_rotation": 90},
+								"up": {"uv": [14, 9], "uv_size": [-14, -4]},
+								"down": {"uv": [14, 9], "uv_size": [-14, -4]}
+							}
+						},
+						{
+							"origin": [-7, 0, 2],
+							"size": [14, 6, 1],
+							"uv": {
+								"north": {"uv": [0, 10], "uv_size": [14, 6]},
+								"east": {"uv": [14, 10], "uv_size": [1, 6]},
+								"south": {"uv": [0, 10], "uv_size": [14, 6]},
+								"west": {"uv": [14, 10], "uv_size": [1, 6]},
+								"up": {"uv": [14, 10], "uv_size": [-14, -1]},
+								"down": {"uv": [14, 10], "uv_size": [-14, -1]}
+							}
+						},
+						{
+							"origin": [-7, 0, -3],
+							"size": [14, 6, 1],
+							"uv": {
+								"north": {"uv": [0, 10], "uv_size": [14, 6]},
+								"east": {"uv": [14, 10], "uv_size": [1, 6]},
+								"south": {"uv": [0, 10], "uv_size": [14, 6]},
+								"west": {"uv": [14, 10], "uv_size": [1, 6]},
+								"up": {"uv": [14, 5], "uv_size": [-14, -1]},
+								"down": {"uv": [14, 5], "uv_size": [-14, -1]}
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}

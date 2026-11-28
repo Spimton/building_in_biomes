@@ -20,7 +20,7 @@
 			},
 			"minecraft:icon": "steel_boots",
 			"minecraft:durability": {
-				"max_durability": 390,
+				"max_durability": 585,
 				"damage_chance": {
 					"min": 50,
 					"max": 100
@@ -32,14 +32,14 @@
 						"items": [
 							"spimton:steel_ingot"
 						],
-						"repair_amount": 250
+						"repair_amount": "query.max_durability*0.25"
 					},
-					                    {
-                        "items": [
-                            "spimton:steel_boots"
-                        ],
-                        "repair_amount":"context.other->query.remaining_durability+0.12*context.other->query.max_durability"
-                    }
+					{
+						"items": [
+							"spimton:steel_boots"
+						],
+						"repair_amount": "context.other->query.remaining_durability+0.12*context.other->query.max_durability"
+					}
 				]
 			},
 			"minecraft:tags": {

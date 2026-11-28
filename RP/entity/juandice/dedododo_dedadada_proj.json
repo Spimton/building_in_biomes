@@ -1,0 +1,29 @@
+{
+    "format_version": "1.20.80",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "spimton:dedododo_dedadada_proj",
+            "materials": {
+                "default": "snowball"
+            },
+            "textures": {
+                "default": "textures/entity/d8"
+            },
+            "geometry": {
+                "default": "geometry.dedodododedadada"
+            },
+            "render_controllers": [
+                "controller.render.default"
+            ],
+            "animations": {
+                "flying": "animation.fotns.rotate"
+            },
+            "scripts": {
+                "animate": [
+                    "flying"
+                ],
+                "scale": "0.88"
+            }
+        }
+    }
+}

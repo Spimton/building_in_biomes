@@ -1,4 +1,4 @@
-import { world, system, EquipmentSlot, ItemStack, Player, EntityComponentTypes, EffectTypes } from '@minecraft/server'
+import { world, system, EquipmentSlot, ItemStack, Player, EntityComponentTypes, EffectTypes, EnchantmentTypes } from '@minecraft/server'
 
 
 system.runInterval(applen_armor_set, 20);
@@ -9,6 +9,7 @@ system.runInterval(poison, 200);
 //system.runInterval(luxxury, 100);
 system.runInterval(mike, 80);
 system.runInterval(unbreakable_set, 20);
+system.runInterval(enchants, 2);
 
 function applen_armor_set() {
     const players = world.getPlayers();
@@ -223,7 +224,65 @@ function mike() {
     }
 }
 
+function enchants() {
+    for (const player of world.getPlayers()) {
+        const inventory = player.getComponent('minecraft:inventory').container;
 
+        for (let i = 0; i < inventory.size; i++) {
+            try {
+                const item = inventory.getItem(i)
+                const enchantC = item.getComponent("enchantable");
+
+                if (item && item.hasTag("spimton:steel") && !enchantC.getEnchantment("unbreaking")) {
+                    enchantC.addEnchantment({
+                        level: 1,
+                        type: EnchantmentTypes.get("unbreaking")
+                    })
+
+
+
+                    inventory.setItem(i, item)
+                }
+
+                if (item && item.hasTag("spimton:bronze_tool") && !enchantC.getEnchantment("efficiency")) {
+
+                    enchantC.addEnchantment({
+                        level: 1,
+                        type: EnchantmentTypes.get("efficiency")
+                    })
+
+
+
+                    inventory.setItem(i, item)
+                }
+                if (item && item.hasTag("spimton:bronze_armor") && !enchantC.getEnchantment("protection")) {
+
+                    enchantC.addEnchantment({
+                        level: 1,
+                        type: EnchantmentTypes.get("protection")
+                    })
+
+
+
+                    inventory.setItem(i, item)
+                }
+                if (item && item.hasTag("spimton:bronze_weapon") && !enchantC.getEnchantment("sharpness")) {
+
+                    enchantC.addEnchantment({
+                        level: 1,
+                        type: EnchantmentTypes.get("sharpness")
+                    })
+
+
+
+                    inventory.setItem(i, item)
+                }
+            } catch (e) {
+                continue;
+            }
+        }
+    }
+}
 
 system.beforeEvents.startup.subscribe(initEvent => {
     initEvent.itemComponentRegistry.registerCustomComponent('spimton:applen', {

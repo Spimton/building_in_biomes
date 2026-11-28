@@ -1299,7 +1299,6 @@ system.beforeEvents.startup.subscribe(initEvent => {
 
         onUse: arg => {
             let source = arg.source
-            let players = world.getAllPlayers()
             let item = arg.itemStack
             if (source.matches({ gameMode: GameMode.Survival }) || source.matches({ gameMode: GameMode.Adventure })) updateItemDurability(source, item, 1, EquipmentSlot.Mainhand)
             source.runCommand('summon spimton:chill_horn')
@@ -1418,6 +1417,17 @@ world.afterEvents.entityDie.subscribe(data => {
         cadaver.removeTag("spimton:void_overdose")
         cadaver.removeTag("spimton:juandice_target")
         cadaver.removeTag("spimton:weeper_target")
+    }
+
+
+
+})
+
+world.afterEvents.entityDie.subscribe(data => {
+    const cadaver = data.deadEntity
+    const kira = data.damageSource.damagingEntity;
+    if (kira?.typeId == "spimton:dedododo_dedadada") {
+        cadaver.dimension.spawnItem(new ItemStack("spimton:asbestos_sheet"), cadaver.getHeadLocation())
     }
 
 

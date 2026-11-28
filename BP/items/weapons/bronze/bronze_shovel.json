@@ -31,7 +31,7 @@
 						"items": [
 							"spimton:bronze_ingot"
 						],
-						"repair_amount": "query.max_durability*0.3"
+						"repair_amount": "query.max_durability*0.25"
 					},
 					{
 						"items": [
@@ -48,17 +48,18 @@
 						"block": {
 							"tags": "query.any_tag('minecraft:is_dirt','minecraft:is_shovel_item_destructible')"
 						},
-						"speed": 8
+						"speed": 7.7
 					},
 					{
 						"block": "minecraft:snow",
-						"speed": 8
+						"speed": 7.7
 					}
 				]
 			},
 			"minecraft:tags": {
 				"tags": [
 					"spimton:bronze",
+					"spimton:bronze_tool",
 					"minecraft:is_shovel",
 					"minecraft:is_tool",
 					"spimton:has_durability"

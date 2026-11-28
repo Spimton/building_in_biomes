@@ -2,12 +2,9 @@
 	"values": [
 		"aura/fcutter",
 		"totem/totem",
-		"armor/bronze",
 		"items/pbdamage",
 		"items/asbestos/timer",
-		"armor/steelarmor",
 		"items/asbestos/cancer",
-		"aura/necklace",
 		"aura/tiara",
 		"aura/test",
 		"armor/event"

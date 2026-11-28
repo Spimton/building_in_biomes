@@ -11,7 +11,7 @@
 			"minecraft:allow_off_hand": true,
 			"minecraft:can_destroy_in_creative": true,
 			"minecraft:durability": {
-				"max_durability": 450,
+				"max_durability": 600,
 				"damage_chance": {
 					"min": 50,
 					"max": 100
@@ -25,7 +25,8 @@
 				"repair_items": [
 					{
 						"items": [
-							"spimton:steel_ingot"
+							"spimton:steel_ingot",
+							"planks"
 						],
 						"repair_amount": "query.max_durability*0.25"
 					},

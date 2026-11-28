@@ -22,6 +22,22 @@
 						3
 					]
 				},
+				"spimton:attack_mode": {
+					"client_sync": false,
+					"default": "none",
+					"type": "enum",
+					"values": [
+						"none", //beginning
+						"rangedtesla", //fast electroballs, 2 variants
+						"rangedbay", // homing projectiles
+						"heavensfallingdown", //rising electroballs, 2 variants
+						"shockwaves", //floor shockwaves
+						"blitzer", //teleport
+						"hammertime", //hammer throw, below hh
+						"minefield", //self explanatory, below hh
+						"dedodododedadada" //excuse to use asbestos, below hh
+					]
+				},
 				"spimton:has_armor": {
 					"client_sync": true,
 					"type": "bool",
@@ -496,6 +512,21 @@
 					}
 				}
 			},
+			"spimton:dedododo_dedadada": {
+				"minecraft:mark_variant": {
+					"value": 0
+				},
+				"minecraft:timer": {
+					"looping": true,
+					"time": 4,
+					"time_down_event": {
+						"event": "spimton:tyre",
+						"filters": {
+							"test": "has_target"
+						}
+					}
+				}
+			},
 			"spimton:tired": {
 				"minecraft:mark_variant": {
 					"value": 2
@@ -514,6 +545,10 @@
 			}
 		},
 		"components": {
+			"minecraft:on_target_acquired": {
+				"event": "spimton:target_acquired",
+				"target": "self"
+			},
 			"minecraft:experience_reward": {
 				"on_death": "500"
 			},
@@ -724,6 +759,15 @@
 										"spimton:rangedtesla_1"
 									]
 								},
+								"set_property": {
+									"spimton:attack_mode": "rangedtesla"
+								},
+								"filters": {
+									"test": "enum_property",
+									"domain": "spimton:attack_mode",
+									"value": "rangedtesla",
+									"operator": "!="
+								},
 								"queue_command": {
 									"command": [
 										"function mob/juandice/dialog_phulmini"
@@ -739,6 +783,15 @@
 										"spimton:rangedtesla_2"
 									]
 								},
+								"set_property": {
+									"spimton:attack_mode": "rangedtesla"
+								},
+								"filters": {
+									"test": "enum_property",
+									"domain": "spimton:attack_mode",
+									"value": "rangedtesla",
+									"operator": "!="
+								},
 								"queue_command": {
 									"command": [
 										"function mob/juandice/dialog_phtesla"
@@ -753,6 +806,15 @@
 									"component_groups": [
 										"spimton:rangedbay"
 									]
+								},
+								"set_property": {
+									"spimton:attack_mode": "rangedbay"
+								},
+								"filters": {
+									"test": "enum_property",
+									"domain": "spimton:attack_mode",
+									"value": "rangedbay",
+									"operator": "!="
 								},
 								"queue_command": {
 									"command": [
@@ -773,6 +835,12 @@
 								"filters": {
 									"all_of": [
 										{
+											"test": "enum_property",
+											"domain": "spimton:attack_mode",
+											"value": "hammertime",
+											"operator": "!="
+										},
+										{
 											"test": "target_distance",
 											"value": 4,
 											"operator": ">="
@@ -788,6 +856,9 @@
 											"operator": "<"
 										}
 									]
+								},
+								"set_property": {
+									"spimton:attack_mode": "hammertime"
 								},
 								"weight": 2,
 								"add": {
@@ -818,6 +889,15 @@
 										"spimton:rangedtesla_1"
 									]
 								},
+								"set_property": {
+									"spimton:attack_mode": "rangedtesla"
+								},
+								"filters": {
+									"test": "enum_property",
+									"domain": "spimton:attack_mode",
+									"value": "rangedtesla",
+									"operator": "!="
+								},
 								"queue_command": {
 									"command": [
 										"function mob/juandice/dialog_phulmini"
@@ -832,6 +912,15 @@
 									"component_groups": [
 										"spimton:rangedtesla_2"
 									]
+								},
+								"set_property": {
+									"spimton:attack_mode": "rangedtesla"
+								},
+								"filters": {
+									"test": "enum_property",
+									"domain": "spimton:attack_mode",
+									"value": "rangedtesla",
+									"operator": "!="
 								},
 								"queue_command": {
 									"command": [
@@ -848,9 +937,19 @@
 										"spimton:rangedbay"
 									]
 								},
+								"set_property": {
+									"spimton:attack_mode": "rangedbay"
+								},
+								"filters": {
+									"test": "enum_property",
+									"domain": "spimton:attack_mode",
+									"value": "rangedbay",
+									"operator": "!="
+								},
 								"queue_command": {
 									"command": [
 										"function mob/juandice/bigprojectile",
+										"tag @e remove spimton:juandice_target",
 										"tag @s add spimton:juandice_target"
 									],
 									"target": "target"
@@ -865,12 +964,23 @@
 									]
 								},
 								"set_property": {
+									"spimton:attack_mode": "heavensfallingdown",
 									"spimton:casting_variant": 3
 								},
 								"filters": {
-									"test": "target_distance",
-									"value": 20,
-									"operator": "<="
+									"all_of": [
+										{
+											"test": "target_distance",
+											"value": 20,
+											"operator": "<="
+										},
+										{
+											"test": "enum_property",
+											"domain": "spimton:attack_mode",
+											"value": "heavensfallingdown",
+											"operator": "!="
+										}
+									]
 								},
 								"queue_command": {
 									"command": [
@@ -882,9 +992,19 @@
 							},
 							{
 								"filters": {
-									"test": "target_distance",
-									"value": 10,
-									"operator": ">="
+									"all_of": [
+										{
+											"test": "target_distance",
+											"value": 10,
+											"operator": ">="
+										},
+										{
+											"test": "enum_property",
+											"domain": "spimton:attack_mode",
+											"value": "blitzer",
+											"operator": "!="
+										}
+									]
 								},
 								"weight": 2,
 								"add": {
@@ -893,6 +1013,7 @@
 									]
 								},
 								"set_property": {
+									"spimton:attack_mode": "blitzer",
 									"spimton:casting_variant": 2
 								},
 								"queue_command": {
@@ -915,8 +1036,15 @@
 									],
 									"target": "target"
 								},
+								"filters": {
+									"test": "enum_property",
+									"domain": "spimton:attack_mode",
+									"value": "heavensfallingdown",
+									"operator": "!="
+								},
 								"set_property": {
-									"spimton:casting_variant": 3
+									"spimton:casting_variant": 3,
+									"spimton:attack_mode": "heavensfallingdown"
 								},
 								"trigger": "spimton:column"
 							},
@@ -927,8 +1055,15 @@
 										"spimton:summoner_deathlier"
 									]
 								},
+								"filters": {
+									"test": "enum_property",
+									"domain": "spimton:attack_mode",
+									"value": "shockwaves",
+									"operator": "!="
+								},
 								"set_property": {
-									"spimton:casting_variant": 1
+									"spimton:casting_variant": 1,
+									"spimton:attack_mode": "shockwaves"
 								},
 								"queue_command": {
 									"command": [
@@ -947,6 +1082,12 @@
 								"filters": {
 									"all_of": [
 										{
+											"test": "enum_property",
+											"domain": "spimton:attack_mode",
+											"value": "minefield",
+											"operator": "!="
+										},
+										{
 											"test": "target_distance",
 											"value": 8,
 											"operator": ">="
@@ -964,11 +1105,20 @@
 										"spimton:minefield"
 									]
 								},
+								"set_property": {
+									"spimton:attack_mode": "minefield"
+								},
 								"trigger": "spimton:minefield_start"
 							},
 							{
 								"filters": {
 									"all_of": [
+										{
+											"test": "enum_property",
+											"domain": "spimton:attack_mode",
+											"value": "hammertime",
+											"operator": "!="
+										},
 										{
 											"test": "target_distance",
 											"value": 4,
@@ -998,7 +1148,54 @@
 									],
 									"target": "target"
 								},
+								"set_property": {
+									"spimton:attack_mode": "hammertime"
+								},
 								"trigger": "spimton:column"
+							},
+							{
+								"filters": {
+									"all_of": [
+										{
+											"test": "enum_property",
+											"domain": "spimton:attack_mode",
+											"value": "dedodododedadada",
+											"operator": "!="
+										},
+										{
+											"test": "target_distance",
+											"value": 2,
+											"operator": ">="
+										},
+										{
+											"test": "target_distance",
+											"value": 20,
+											"operator": "<="
+										},
+										{
+											"test": "actor_health",
+											"value": 125,
+											"operator": "<"
+										}
+									]
+								},
+								"weight": 2,
+								"add": {
+									"component_groups": [
+										"spimton:dedododo_dedadada"
+									]
+								},
+								"queue_command": {
+									"target": "target",
+									"command": [
+										"tag @e remove spimton:juandice_target",
+										"tag @s add spimton:juandice_target"
+									]
+								},
+								"trigger": "spimton:d_8",
+								"set_property": {
+									"spimton:attack_mode": "dedodododedadada"
+								}
 							}
 						]
 					}
@@ -1015,6 +1212,7 @@
 				},
 				"remove": {
 					"component_groups": [
+						"spimton:dedododo_dedadada",
 						"spimton:minefield",
 						"spimton:summoner_deathlier",
 						"spimton:blitzard",
@@ -1045,6 +1243,18 @@
 					"target": "self"
 				}
 			},
+			"spimton:d_8": {
+				"queue_command": {
+					"command": [
+						"tp ~ ~ ~ facing @n[tag=spimton:juandice_target]",
+						"function mob/juandice/dialog_d8",
+						"effect @s levitation 1 4 true",
+						"playanimation @s animation.champion.dddddddd",
+						"scriptevent spimton:spread spimton:dedododo_dedadada_proj,120,3,1.225"
+					],
+					"target": "self"
+				}
+			},
 			"spimton:stand": {
 				"add": {
 					"component_groups": [
@@ -1053,6 +1263,7 @@
 				},
 				"remove": {
 					"component_groups": [
+						"spimton:dedododo_dedadada",
 						"spimton:summoner_deathlier",
 						"spimton:blitzard",
 						"spimton:heavensfallingdown",
@@ -1126,6 +1337,22 @@
 						"execute as @s run blastfungus 7 spimton:justice_hammertime 0.88 4 40 spimton:null 5"
 					],
 					"target": "self"
+				}
+			},
+			"spimton:target_acquired": {
+				"queue_command": {
+					"command": [
+						"tag @e remove spimton:juandice_target",
+						"tag @s add spimton:juandice_target"
+					],
+					"target": "target"
+				}
+			},
+			"spimton:target_lost": {
+				"queue_command": {
+					"command": [
+						"tag @e remove spimton:juandice_target"
+					]
 				}
 			}
 		}

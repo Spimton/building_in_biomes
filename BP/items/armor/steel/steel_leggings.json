@@ -22,7 +22,7 @@
 				"value": 1
 			},
 			"minecraft:durability": {
-				"max_durability": 500,
+				"max_durability": 750,
 				"damage_chance": {
 					"min": 50,
 					"max": 100
@@ -34,7 +34,7 @@
 						"items": [
 							"spimton:steel_ingot"
 						],
-						"repair_amount": 250
+						"repair_amount": "query.max_durability*0.25"
 					},
 					{
 						"items": [

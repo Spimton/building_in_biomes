@@ -555,7 +555,7 @@ system.afterEvents.scriptEventReceive.subscribe((data) => {
                 z: location.z,
             },
             sourceEntity.dimension,
-            6 - round,
+            5 - round,
             "spimton:weeperball_4_neo",
             0.1997 + round * 0.1,
             `spimton:round_${round}`,
@@ -614,6 +614,21 @@ system.afterEvents.scriptEventReceive.subscribe((data) => {
             }
         }, 18)
 
+    }
+    if (id === "spimton:dddddddd_attack") {
+        system.runTimeout(() => {
+            const entitiesHit = sourceEntity.dimension.getEntities({ location: sourceEntity.location, excludeFamilies: ["spimton:juandice", "inanimate"], maxDistance: 2 })
+
+            for (const entity of entitiesHit) {
+                if (entity == sourceEntity) continue;
+                entity.applyDamage(8, { damagingEntity: sourceEntity, cause: "entityAttack" })
+                for (let a = 0; a < 25; a++) {
+                    entity.runCommand("scoreboard players add @s asbestos 1")
+                }
+
+
+            }
+        }, 8)
     }
 });
 

@@ -31,7 +31,7 @@
 						"items": [
 							"spimton:bronze_ingot"
 						],
-						"repair_amount": "query.max_durability*0.1"
+						"repair_amount": "query.max_durability*0.2"
 					},
 					{
 						"items": [
@@ -48,13 +48,13 @@
 						"block": {
 							"tags": "query.any_tag('minecraft:is_pickaxe_item_destructible') && !q.all_tags('minecraft:diamond_tier_destructible')"
 						},
-						"speed": 8
+						"speed": 7.7
 					},
 					{
 						"block": {
 							"tags": "q.any_tag('stone', 'metal')"
 						},
-						"speed": 3
+						"speed": 4
 					},
 					{
 						"block": "minecraft:ice",
@@ -1313,6 +1313,7 @@
 			"minecraft:tags": {
 				"tags": [
 					"spimton:bronze",
+					"spimton:bronze_tool",
 					"minecraft:is_pickaxe",
 					"minecraft:is_tool",
 					"minecraft:iron_tier",

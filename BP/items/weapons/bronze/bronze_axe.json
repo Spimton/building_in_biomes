@@ -31,7 +31,7 @@
 						"items": [
 							"spimton:bronze_ingot"
 						],
-						"repair_amount": "query.max_durability*0.1"
+						"repair_amount": "query.max_durability*0.25"
 					},
 					{
 						"items": [
@@ -48,7 +48,7 @@
 						"block": {
 							"tags": "query.any_tag('minecraft:is_wood','minecraft:is_axe_item_destructible')"
 						},
-						"speed": 8
+						"speed": 7
 					},
 					{
 						"block": "minecraft:bamboo",
@@ -59,6 +59,7 @@
 			"minecraft:tags": {
 				"tags": [
 					"spimton:bronze",
+					"spimton:bronze_tool",
 					"minecraft:is_axe",
 					"minecraft:is_tool",
 					"spimton:has_durability"

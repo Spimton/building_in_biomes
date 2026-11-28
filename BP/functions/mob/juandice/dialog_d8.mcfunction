@@ -1,0 +1,1 @@
+tellraw @a[r=32] {"rawtext": [{"text": "§r<§9Champion of Justice, Michael Bay Devotee§r> De do do do, de da da da. It's all I want to say to you."}]}

@@ -22,7 +22,7 @@
 				"value": 1
 			},
 			"minecraft:durability": {
-				"max_durability": 210,
+				"max_durability": 450,
 				"damage_chance": {
 					"min": 1,
 					"max": 100
@@ -34,7 +34,7 @@
 						"items": [
 							"spimton:bronze_ingot"
 						],
-						"repair_amount": 50
+						"repair_amount": "query.max_durability*0.25"
 					},
 					{
 						"items": [
@@ -46,6 +46,7 @@
 			},
 			"minecraft:tags": {
 				"tags": [
+					"spimton:bronze_armor",
 					"spimton:bronze",
 					"minecraft:trimmable_armors",
 					"minecraft:iron_tier"
