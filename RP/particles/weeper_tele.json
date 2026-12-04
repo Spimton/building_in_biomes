@@ -54,10 +54,10 @@
             },
             "minecraft:particle_appearance_tinting": {
                 "color": [
-                    1.0,
-                    1.0,
-                    1.0,
-                    "1.0 - variable.particle_age / variable.particle_lifetime"
+                    "variable.is_blue ? 0.09 : 1.0 ",
+                    "variable.is_blue ? 0.11 : 1.0",
+                    0.96471,
+                    1
                 ]
             }
         }

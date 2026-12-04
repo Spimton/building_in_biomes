@@ -27,7 +27,7 @@
 				"projectile_effect": "spimton:grand_flame_single"
 			},
 			"render_controllers": [
-				"controller.render.creeper"
+				"controller.render.default"
 			]
 		}
 	}

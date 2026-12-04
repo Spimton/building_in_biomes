@@ -1,0 +1,7 @@
+{
+	"format_version": "1.16.100",
+	"minecraft:texture_set": {
+		"color": "weeperball_2_skin1",
+		"metalness_emissive_roughness": "weeperball_2_skin1_mer"
+	}
+}

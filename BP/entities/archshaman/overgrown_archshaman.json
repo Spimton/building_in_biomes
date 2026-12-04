@@ -2060,7 +2060,7 @@
 									],
 									"target": "self"
 								},
-								"weight": 3
+								"weight": 4
 							},
 							{
 								"filters": {
@@ -2101,7 +2101,7 @@
 									],
 									"target": "self"
 								},
-								"weight": 2
+								"weight": 4
 							},
 							{
 								"add": {
@@ -2131,7 +2131,7 @@
 									],
 									"target": "self"
 								},
-								"weight": 7
+								"weight": 4
 							},
 							{
 								"filters": {

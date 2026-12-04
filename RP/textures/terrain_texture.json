@@ -46,26 +46,14 @@
 		"chiseled_chillstone": {
 			"textures": "textures/blocks/chillstoneblocks/chiseled_chillstone"
 		},
-		"ice_bricks": {
-			"textures": "textures/blocks/otherfrost/ice_bricks"
-		},
 		"blue_ice_bricks": {
 			"textures": "textures/blocks/otherfrost/blue_ice_bricks"
-		},
-		"chiseled_ice_bricks": {
-			"textures": "textures/blocks/otherfrost/chiseled_ice_bricks"
 		},
 		"chiseled_cobblestone_bricks": {
 			"textures": "textures/blocks/otherstone/chiseled_cobblestone_bricks"
 		},
 		"chiseled_blue_ice_bricks": {
 			"textures": "textures/blocks/otherfrost/chiseled_blue_ice_bricks"
-		},
-		"snow_bricks": {
-			"textures": "textures/blocks/otherfrost/snow_bricks"
-		},
-		"chiseled_snow_bricks": {
-			"textures": "textures/blocks/otherfrost/chiseled_snow_bricks"
 		},
 		"ice_tiles": {
 			"textures": "textures/blocks/otherfrost/ice_tiles"
@@ -240,9 +228,6 @@
 		},
 		"nether_reactor_core": {
 			"textures": "textures/blocks/nether_reactor_core"
-		},
-		"calcite_bricks": {
-			"textures": "textures/blocks/otherstone/calcite_bricks"
 		},
 		"grape_0": {
 			"textures": "textures/blocks/grape_0"
@@ -447,12 +432,6 @@
 		},
 		"cut_bronze": {
 			"textures": "textures/blocks/bronze/cut_bronze"
-		},
-		"polished_calcite": {
-			"textures": "textures/blocks/otherstone/polished_calcite"
-		},
-		"chiseled_calcite": {
-			"textures": "textures/blocks/otherstone/chiseled_calcite"
 		},
 		"cut_stone": {
 			"textures": "textures/blocks/otherstone/cut_cobblestone"

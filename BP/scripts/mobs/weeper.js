@@ -375,6 +375,10 @@ world.afterEvents.dataDrivenEntityTrigger.subscribe(data => {
             case "spimton:shoot_tele":
                 shootSpread(entity, 120, 5, 0.5, "spimton:weeperball_2_neo", "spimton:weeper_target")
                 break;
+            case "spimton:shoot_tele_distance":
+                entity.dimension.spawnParticle("spimton:lightning_blast_weeper", entity.getHeadLocation())
+                shootAroundHead(entity.dimension, entity.getHeadLocation(), 12, "spimton:weeperball_2_neo_alt", 1.82, 0, 1.997);
+                break;
             case "spimton:melee_shockwave":
                 const absorbed = entity.getDynamicProperty("spimton:weeper_impulse_absorption") ?? 0;
                 const damagees = entity.dimension.getEntities({ location: entity.location, maxDistance: WeeperConfig.shockwaveBaseRadius + absorbed * WeeperConfig.shockwaveRadiusMultiplier, excludeFamilies: ["spimton:weeper", "spimton:creeper"] });
@@ -644,7 +648,8 @@ export function shootAroundHead(
     count,
     projectileId,
     velocity,
-    toY
+    toY,
+    xOffset = 0
 ) {
     const step = (Math.PI * 2) / count;
 
@@ -657,7 +662,13 @@ export function shootAroundHead(
             z: Math.sin(angle)
         };
 
-        const projectile = dimension.spawnEntity(projectileId, headPos);
+        const spawnPos = {
+            x: headPos.x + direction.x * xOffset,
+            y: headPos.y + direction.y * xOffset,
+            z: headPos.z + direction.z * xOffset
+        };
+
+        const projectile = dimension.spawnEntity(projectileId, spawnPos);
 
         projectile.applyImpulse({
             x: direction.x * velocity,

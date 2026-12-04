@@ -77,11 +77,16 @@
 					"use_motion_prediction_hints": true
 				}
 			},
+			"minecraft:fire_immune": {},
 			"minecraft:cannot_be_attacked": {},
 			"minecraft:damage_sensor": {
 				"triggers": [
 					{
 						"cause": "entity_explosion",
+						"deals_damage": "no"
+					},
+					{
+						"cause": "lightning",
 						"deals_damage": "no"
 					}
 				]

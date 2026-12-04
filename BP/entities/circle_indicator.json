@@ -81,6 +81,29 @@
                     ]
                 }
             },
+            "spimton:boomball_delayed_rand_s": {
+                "set_property": {
+                    "spimton:scale": 4
+                },
+                "add": {
+                    "component_groups": [
+                        "spimton:boomball_delayed_rand"
+                    ]
+                },
+                "queue_command": {
+                    "command": "spreadplayers ~ ~ 0 16 @s ~6"
+                }
+            },
+            "spimton:boomball_delayed_rand": {
+                "set_property": {
+                    "spimton:scale": 4
+                },
+                "add": {
+                    "component_groups": [
+                        "spimton:boomball_delayed_rand"
+                    ]
+                }
+            },
             "spimton:justice_bell": {
                 "set_property": {
                     "spimton:scale": 10
@@ -138,6 +161,17 @@
             "spimton:boomball_delayed": {
                 "minecraft:timer": {
                     "time": 1.225,
+                    "time_down_event": {
+                        "event": "spimton:boomball_explode"
+                    }
+                }
+            },
+            "spimton:boomball_delayed_rand": {
+                "minecraft:timer": {
+                    "time": [
+                        1.225,
+                        1.997
+                    ],
                     "time_down_event": {
                         "event": "spimton:boomball_explode"
                     }

@@ -48,7 +48,7 @@
 						"block": {
 							"tags": "query.any_tag('minecraft:is_pickaxe_item_destructible') && !q.all_tags('minecraft:diamond_tier_destructible')"
 						},
-						"speed": 7.7
+						"speed": 6
 					},
 					{
 						"block": {
@@ -62,7 +62,7 @@
 					},
 					{
 						"block": "minecraft:sandstone",
-						"speed": 12
+						"speed": 6
 					},
 					{
 						"block": "minecraft:deepslate",

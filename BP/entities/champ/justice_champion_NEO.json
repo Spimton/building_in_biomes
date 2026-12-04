@@ -512,6 +512,58 @@
 					}
 				}
 			},
+			"spimton:summoner_deathlier_b": {
+				"minecraft:mark_variant": {
+					"value": 0
+				},
+				"minecraft:behavior.summon_entity": {
+					"priority": 1,
+					"summon_choices": [
+						{
+							"cast_duration": 1.5,
+							"do_casting": true,
+							"weight": 1,
+							"max_activation_range": 32,
+							"min_activation_range": 1,
+							"cooldown_time": 1.225,
+							"sequence": [
+								{
+									"base_delay": 0,
+									"entity_type": "spimton:circle_indicator",
+									"summon_event": "spimton:boomball_delayed_rand",
+									"target": "target",
+									"shape": "circle",
+									"size": 0,
+									"delay_per_summon": 0,
+									"num_entities_spawned": 1,
+									"entity_lifespan": 10
+								},
+								{
+									"base_delay": 0,
+									"entity_type": "spimton:circle_indicator",
+									"summon_event": "spimton:boomball_delayed_rand_s",
+									"target": "self",
+									"shape": "circle",
+									"size": 0,
+									"delay_per_summon": 0.01,
+									"num_entities_spawned": 8,
+									"entity_lifespan": 10
+								}
+							]
+						}
+					]
+				},
+				"minecraft:timer": {
+					"looping": true,
+					"time": 10,
+					"time_down_event": {
+						"event": "spimton:tyre",
+						"filters": {
+							"test": "has_target"
+						}
+					}
+				}
+			},
 			"spimton:dedododo_dedadada": {
 				"minecraft:mark_variant": {
 					"value": 0
@@ -1179,7 +1231,7 @@
 										}
 									]
 								},
-								"weight": 2,
+								"weight": 3,
 								"add": {
 									"component_groups": [
 										"spimton:dedododo_dedadada"
@@ -1196,7 +1248,41 @@
 								"set_property": {
 									"spimton:attack_mode": "dedodododedadada"
 								}
-							}
+							},
+							{
+								"weight": 2,
+								"add": {
+									"component_groups": [
+										"spimton:summoner_deathlier_b"
+									]
+								},
+								"filters": {
+									"all_of": [
+										{
+											"test": "enum_property",
+											"domain": "spimton:attack_mode",
+											"value": "shockwaves",
+											"operator": "!="
+										},
+										{
+											"test": "actor_health",
+											"value": 125,
+											"operator": "<"
+										}
+									]
+								},
+								"set_property": {
+									"spimton:casting_variant": 1,
+									"spimton:attack_mode": "shockwaves"
+								},
+								"queue_command": {
+									"command": [
+										"function mob/juandice/dialog_phdel_b"
+									],
+									"target": "target"
+								},
+								"trigger": "spimton:column"
+							},
 						]
 					}
 				]
@@ -1215,6 +1301,7 @@
 						"spimton:dedododo_dedadada",
 						"spimton:minefield",
 						"spimton:summoner_deathlier",
+						"spimton:summoner_deathlier_b",
 						"spimton:blitzard",
 						"spimton:heavensfallingdown",
 						"spimton:heavensfallingdown_b",
@@ -1248,7 +1335,7 @@
 					"command": [
 						"tp ~ ~ ~ facing @n[tag=spimton:juandice_target]",
 						"function mob/juandice/dialog_d8",
-						"effect @s levitation 1 4 true",
+						"effect @s levitation 1 7 true",
 						"playanimation @s animation.champion.dddddddd",
 						"scriptevent spimton:spread spimton:dedododo_dedadada_proj,120,3,1.225"
 					],
@@ -1265,6 +1352,7 @@
 					"component_groups": [
 						"spimton:dedododo_dedadada",
 						"spimton:summoner_deathlier",
+						"spimton:summoner_deathlier_b",
 						"spimton:blitzard",
 						"spimton:heavensfallingdown",
 						"spimton:heavensfallingdown_b",

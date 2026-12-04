@@ -17,7 +17,8 @@
 				"0.0": [
 					{
 						"effect": "ring",
-						"locator": "ring"
+						"locator": "ring",
+						"pre_effect_script": "variable.is_blue = query.skin_id == 1;"
 					}
 				]
 			}

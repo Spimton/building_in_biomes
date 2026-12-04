@@ -196,6 +196,25 @@
             "textures": [
                 "array.skins[query.property('spimton:phase')]"
             ]
+        },
+        "controller.render.weeperball_2": {
+            "geometry": "Geometry.default",
+            "materials": [
+                {
+                    "*": "Material.default"
+                }
+            ],
+            "textures": [
+                "Array.variant[query.skin_id]"
+            ],
+            "arrays": {
+                "textures": {
+                    "Array.variant": [
+                        "Texture.default",
+                        "Texture.skin1"
+                    ]
+                }
+            }
         }
     }
 }

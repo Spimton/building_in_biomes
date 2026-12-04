@@ -52,7 +52,7 @@
 						"block": {
 							"tags": "query.any_tag('minecraft:is_wood','minecraft:is_axe_item_destructible')"
 						},
-						"speed": 12
+						"speed": 8
 					},
 					{
 						"block": "minecraft:bamboo",

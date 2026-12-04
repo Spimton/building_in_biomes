@@ -46,7 +46,7 @@
 				"destroy_speeds": [
 					{
 						"block": "minecraft:web",
-						"speed": 15
+						"speed": 12
 					},
 					{
 						"block": "minecraft:bamboo",

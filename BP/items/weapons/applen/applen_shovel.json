@@ -48,11 +48,11 @@
 						"block": {
 							"tags": "query.any_tag('minecraft:is_dirt','minecraft:is_shovel_item_destructible')"
 						},
-						"speed": 12
+						"speed": 8
 					},
 					{
 						"block": "minecraft:snow",
-						"speed": 12
+						"speed": 8
 					}
 				]
 			},

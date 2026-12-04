@@ -23,6 +23,9 @@
                 "height": 1
             },
             "minecraft:projectile": {
+                "on_hit": {
+                    "stick_in_ground": {}
+                },
                 "power": 1.5,
                 "gravity": 0,
                 "inertia": 0.85,

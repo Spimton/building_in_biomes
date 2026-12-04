@@ -271,8 +271,8 @@
 									"target": "self",
 									"shape": "line",
 									"size": 32,
-									"delay_per_summon": 0,
-									"num_entities_spawned": 8,
+									"delay_per_summon": 0.1225,
+									"num_entities_spawned": 6,
 									"entity_lifespan": 10,
 									"summon_event": "spimton:boomball_delayed"
 								}
@@ -669,8 +669,8 @@
 				},
 				"minecraft:damage_sensor": {
 					"triggers": {
-						"cause": "all",
-						"deals_damage": "yes"
+						"cause": "fall",
+						"deals_damage": "no"
 					}
 				}
 			}

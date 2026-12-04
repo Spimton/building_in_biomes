@@ -43,6 +43,10 @@
                         0,
                         2
                     ]
+                },
+                "spimton:invincibilty_attack": {
+                    "default": false,
+                    "type": "bool"
                 }
             }
         },
@@ -736,6 +740,25 @@
                     }
                 }
             },
+            "spimton:tele_dist": {
+                "minecraft:behavior.timer_flag_1": {
+                    "cooldown_range": 0.5,
+                    "duration_range": 2.01,
+                    "priority": 2,
+                    "on_start": {
+                        "event": "spimton:tele_prep_distance",
+                        "filters": {
+                            "test": "has_target"
+                        }
+                    },
+                    "on_end": {
+                        "event": "spimton:shoot_tele_distance",
+                        "filters": {
+                            "test": "has_target"
+                        }
+                    }
+                }
+            },
             "spimton:melee_blast": {
                 "minecraft:is_charged": {},
                 "minecraft:behavior.timer_flag_1": {
@@ -1403,6 +1426,7 @@
                                 "spimton:vizier_rain_2",
                                 "spimton:ultimatus",
                                 "spimton:tnt_rain_phase2",
+                                "spimton:tele_dist",
                                 //PHASE 1 FAILSAFE
                                 "spimton:charge_after",
                                 "spimton:shooter_burst",
@@ -1438,12 +1462,6 @@
                                             "test": "target_distance",
                                             "operator": "<=",
                                             "value": 33
-                                        },
-                                        {
-                                            "test": "has_component",
-                                            "subject": "target",
-                                            "value": "minecraft:reflect_projectiles",
-                                            "operator": "!="
                                         }
                                     ]
                                 },
@@ -1452,6 +1470,9 @@
                                     "component_groups": [
                                         "spimton:shooter_burst_2"
                                     ]
+                                },
+                                "set_property": {
+                                    "spimton:invincibilty_attack": false
                                 },
                                 "queue_command": {
                                     "command": "function mob/weeper/as_dialog"
@@ -1494,6 +1515,9 @@
                                         "spimton:vizier_rain"
                                     ]
                                 },
+                                "set_property": {
+                                    "spimton:invincibilty_attack": false
+                                },
                                 "queue_command": {
                                     "command": "function mob/weeper/vz_dialog"
                                 }
@@ -1526,12 +1550,18 @@
                                             "test": "actor_health",
                                             "value": 150,
                                             "operator": "<="
+                                        },
+                                        {
+                                            "test": "bool_property",
+                                            "value": false,
+                                            "domain": "spimton:invincibilty_attack"
                                         }
                                     ]
                                 },
                                 "weight": 2,
                                 "set_property": {
-                                    "spimton:armor_color": 2
+                                    "spimton:armor_color": 2,
+                                    "spimton:invincibilty_attack": true
                                 },
                                 "add": {
                                     "component_groups": [
@@ -1575,7 +1605,8 @@
                                 },
                                 "weight": 1,
                                 "set_property": {
-                                    "spimton:armor_color": 1
+                                    "spimton:armor_color": 1,
+                                    "spimton:invincibilty_attack": false
                                 },
                                 "add": {
                                     "component_groups": [
@@ -1606,6 +1637,9 @@
                                         "spimton:creepie_rain"
                                     ]
                                 },
+                                "set_property": {
+                                    "spimton:invincibilty_attack": false
+                                },
                                 "queue_command": {
                                     "command": "function mob/weeper/sm_dialog"
                                 }
@@ -1625,6 +1659,9 @@
                                     "component_groups": [
                                         "spimton:arrivederci"
                                     ]
+                                },
+                                "set_property": {
+                                    "spimton:invincibilty_attack": false
                                 },
                                 "trigger": "spimton:arrivederci",
                                 "queue_command": {
@@ -1653,7 +1690,8 @@
                                     ]
                                 },
                                 "set_property": {
-                                    "spimton:armor_color": 1
+                                    "spimton:armor_color": 1,
+                                    "spimton:invincibilty_attack": false
                                 },
                                 "queue_command": {
                                     "command": [
@@ -1683,6 +1721,9 @@
                                         "spimton:myjarona"
                                     ]
                                 },
+                                "set_property": {
+                                    "spimton:invincibilty_attack": false
+                                },
                                 "queue_command": {
                                     "command": "function mob/weeper/sf_dialog"
                                 }
@@ -1700,12 +1741,18 @@
                                             "test": "target_distance",
                                             "operator": ">=",
                                             "value": 16
+                                        },
+                                        {
+                                            "test": "bool_property",
+                                            "domain": "spimton:invincibilty_attack",
+                                            "value": false
                                         }
                                     ]
                                 },
                                 "weight": 3,
                                 "set_property": {
-                                    "spimton:armor_color": 2
+                                    "spimton:armor_color": 2,
+                                    "spimton:invincibilty_attack": true
                                 },
                                 "add": {
                                     "component_groups": [
@@ -1715,6 +1762,41 @@
                                 "trigger": "spimton:absorb_creepies",
                                 "queue_command": {
                                     "command": "function mob/weeper/si_dialog"
+                                }
+                            },
+                            {
+                                "filters": {
+                                    "all_of": [
+                                        {
+                                            "test": "actor_health",
+                                            "value": 150,
+                                            "operator": "<=",
+                                            "subject": "self"
+                                        },
+                                        {
+                                            "test": "target_distance",
+                                            "operator": ">=",
+                                            "value": 16
+                                        },
+                                        {
+                                            "test": "bool_property",
+                                            "domain": "spimton:invincibilty_attack",
+                                            "value": true
+                                        }
+                                    ]
+                                },
+                                "weight": 4,
+                                "set_property": {
+                                    "spimton:armor_color": 1,
+                                    "spimton:invincibilty_attack": false
+                                },
+                                "add": {
+                                    "component_groups": [
+                                        "spimton:tele_dist"
+                                    ]
+                                },
+                                "queue_command": {
+                                    "command": "function mob/weeper/ts_dialog"
                                 }
                             },
                             {
@@ -1741,6 +1823,9 @@
                                     "component_groups": [
                                         "spimton:tnt_spiral"
                                     ]
+                                },
+                                "set_property": {
+                                    "spimton:invincibilty_attack": false
                                 },
                                 "queue_command": {
                                     "command": "function mob/weeper/xp_dialog"
@@ -1770,6 +1855,9 @@
                                         }
                                     ]
                                 },
+                                "set_property": {
+                                    "spimton:invincibilty_attack": false
+                                },
                                 "weight": 3,
                                 "add": {
                                     "component_groups": [
@@ -1794,6 +1882,9 @@
                                             "operator": "<="
                                         }
                                     ]
+                                },
+                                "set_property": {
+                                    "spimton:invincibilty_attack": false
                                 },
                                 "weight": 1,
                                 "add": {
@@ -2026,7 +2117,18 @@
                     "target": "target"
                 }
             },
+            "spimton:tele_prep_distance": {
+                "queue_command": {
+                    "command": [
+                        "tag @e remove spimton:weeper_target",
+                        "tag @s add spimton:weeper_target",
+                        "summon spimton:tele_prepp ~ ~ ~ ~ ~ spimton:distance"
+                    ],
+                    "target": "target"
+                }
+            },
             "spimton:shoot_tele": {},
+            "spimton:shoot_tele_distance": {},
             "spimton:attack_finish_2": {
                 "sequence": [
                     {
@@ -2161,7 +2263,8 @@
                         "spimton:shooter_creepie",
                         "spimton:melee_roar",
                         "spimton:ultimatus",
-                        "spimton:tnt_rain_phase2"
+                        "spimton:tnt_rain_phase2",
+                        "spimton:tele_dist"
                     ]
                 },
                 "set_property": {

@@ -48,18 +48,6 @@
 						"block": {
 							"tags": "query.any_tag('minecraft:is_pickaxe_item_destructible') && !q.all_tags('minecraft:diamond_tier_destructible')"
 						},
-						"speed": 8
-					},
-					{
-						"block": {
-							"tags": "q.any_tag('stone', 'metal')"
-						},
-						"speed": 7
-					},
-					{
-						"block": {
-							"tags": "q.any_tag('stone_pick_diggable','iron_pick_diggable')"
-						},
 						"speed": 7
 					}
 				]

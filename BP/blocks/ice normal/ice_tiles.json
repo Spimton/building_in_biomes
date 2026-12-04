@@ -2,7 +2,7 @@
 	"format_version": "1.21.40",
 	"minecraft:block": {
 		"description": {
-			"identifier": "spimton:ice_bricks",
+			"identifier": "spimton:ice_tiles",
 			"menu_category": {
 				"category": "construction",
 				"group": "itemGroup.name.stoneBrick",

@@ -686,34 +686,6 @@
 		"sound": "stone",
 		"textures": "cracked_sandy_hoary_stone_bricks"
 	},
-	"spimton:calcite_bricks": {
-		"sound": "calcite",
-		"textures": "calcite_bricks"
-	},
-	"spimton:calcite_bricks_slab": {
-		"sound": "calcite",
-		"textures": "calcite_bricks"
-	},
-	"spimton:calcite_bricks_stairs": {
-		"sound": "calcite",
-		"textures": "calcite_bricks"
-	},
-	"spimton:polished_calcite": {
-		"sound": "calcite",
-		"textures": "polished_calcite"
-	},
-	"spimton:polished_calcite_slab": {
-		"sound": "calcite",
-		"textures": "polished_calcite"
-	},
-	"spimton:polished_calcite_stairs": {
-		"sound": "calcite",
-		"textures": "polished_calcite"
-	},
-	"spimton:chiseled_calcite": {
-		"sound": "calcite",
-		"textures": "chiseled_calcite"
-	},
 	"spimton:cut_stone": {
 		"sound": "stone",
 		"textures": "cut_stone"
@@ -1768,20 +1740,8 @@
 		"textures": "magenta_terracotta_bricks"
 	},
 	///ICE AND SNOW///
-	"spimton:ice_bricks": {
-		"textures": "ice_bricks",
-		"sound": "glass"
-	},
 	"spimton:blue_ice_bricks": {
 		"textures": "blue_ice_bricks",
-		"sound": "glass"
-	},
-	"spimton:ice_bricks_slab": {
-		"textures": "ice_bricks",
-		"sound": "glass"
-	},
-	"spimton:ice_bricks_stairs": {
-		"textures": "ice_bricks",
 		"sound": "glass"
 	},
 	"spimton:blue_ice_bricks_slab": {
@@ -1792,29 +1752,9 @@
 		"textures": "blue_ice_bricks",
 		"sound": "glass"
 	},
-	"spimton:chiseled_ice_bricks": {
-		"textures": "chiseled_ice_bricks",
-		"sound": "glass"
-	},
 	"spimton:chiseled_blue_ice_bricks": {
 		"textures": "chiseled_blue_ice_bricks",
 		"sound": "glass"
-	},
-	"spimton:snow_bricks": {
-		"textures": "snow_bricks",
-		"sound": "snow"
-	},
-	"spimton:snow_bricks_slab": {
-		"textures": "snow_bricks",
-		"sound": "snow"
-	},
-	"spimton:snow_bricks_stairs": {
-		"textures": "snow_bricks",
-		"sound": "snow"
-	},
-	"spimton:chiseled_snow_bricks": {
-		"textures": "chiseled_snow_bricks",
-		"sound": "snow"
 	},
 	"spimton:ice_tiles": {
 		"textures": "ice_tiles",
