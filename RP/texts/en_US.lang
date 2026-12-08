@@ -206,6 +206,7 @@ tile.spimton:asbestos_bricks_slab.name=Asbestos Brick Slab
 tile.spimton:deepslate_asbestos_ore.name=Deepslate Asbestos Ore
 tile.spimton:asbestos_ore.name=Asbestos Ore
 tile.spimton:bronze_lamp.name=Bronze Lamp
+tile.spimton:bronze_lamp.tooltip=§mRedstone Powered
 tile.spimton:bronze_grates.name=Bronze Grates
 tile.spimton:cut_bronze.name=Cut Bronze
 tile.spimton:cut_bronze_slab.name=Cut Bronze Slab
@@ -1673,3 +1674,11 @@ item.spimton:ratt_boss.name=Peritune - Demise
 item.spimton:record_sruins.name=Anvil - Path to Nowhere
 item.spimton:record_one.name=C418 - Moog City
 item.spimton:wilted_boss.name=Elwood - Into the Shadow
+
+
+death.attack.bay_fireball=%1$s succumbed to the power of Michael Bay
+death.attack.electroball=%1$s was electrocuted by %2$s
+death.attack.ice_spike_p=%1$s was impaled by %2$s's spike
+death.attack.ratto_darto=%1$s was melted by %2$s's dart
+death.attack.hammer_justice=%1$s was sentenced to death by %2$s
+death.attack.fotns=%1$s: RETIRED!

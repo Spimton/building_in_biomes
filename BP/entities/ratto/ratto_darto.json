@@ -1,5 +1,5 @@
 {
-	"format_version": "1.12.0",
+	"format_version": "1.26.70",
 	"minecraft:entity": {
 		"description": {
 			"identifier": "spimton:ratto_darto",
@@ -37,7 +37,7 @@
 			},
 			"minecraft:physics": {},
 			"minecraft:projectile": {
-				"anchor": 1,
+				"anchor": "middle",
 				"gravity": 0.05,
 				"hit_sound": "hit",
 				"offset": [
@@ -53,11 +53,15 @@
 						}
 					},
 					"impact_damage": {
-						"damage": 6,
+						"damage": {
+							"min": 6,
+							"max": 6
+						},
 						"destroy_on_hit": false,
 						"knockback": false,
 						"power_multiplier": 0.97,
-						"semi_random_diff_damage": true
+						"difficulty_randomization": "none",
+						"death_message_override": "death.attack.ratto_darto"
 					},
 					"particle_on_hit": {
 						"num_particles": 4,
@@ -70,12 +74,8 @@
 				"destroy_on_hurt": false,
 				"multiple_targets": false,
 				"power": 2.5,
-				"should_bounce": true,
+				"should_bounce": "if_invulnerable",
 				"stop_on_hurt": true
-			},
-			"minecraft:pushable": {
-				"is_pushable": false,
-				"is_pushable_by_piston": true
 			}
 		},
 		"events": {

@@ -1,5 +1,5 @@
 {
-	"format_version": "1.26.30",
+	"format_version": "1.26.70",
 	"minecraft:entity": {
 		"description": {
 			"identifier": "spimton:fireball_spawner",
@@ -23,7 +23,10 @@
 				},
 				"minecraft:timer": {
 					"looping": true,
-					"time": 5,
+					"time": {
+						"max": 5,
+						"min": 5
+					},
 					"time_down_event": {
 						"event": "spimton:suicide"
 					}
@@ -43,7 +46,10 @@
 			},
 			"spimton:upward": {
 				"minecraft:timer": {
-					"time": 3,
+					"time": {
+						"max": 3,
+						"min": 3
+					},
 					"time_down_event": {
 						"event": "spimton:downward"
 					}
@@ -128,8 +134,12 @@
 					"gravity": 0.135,
 					"on_hit": {
 						"impact_damage": {
-							"damage": 45,
-							"semi_random_diff_damage": true
+							"damage": {
+								"min": 45,
+								"max": 45
+							},
+							"difficulty_randomization": "none",
+							"death_message_override": "death.attack.bay_fireball"
 						},
 						"stick_in_ground": {}
 					}

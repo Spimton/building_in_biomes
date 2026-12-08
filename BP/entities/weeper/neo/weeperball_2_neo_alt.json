@@ -1,5 +1,5 @@
 {
-    "format_version": "1.21.120",
+    "format_version": "1.26.70",
     "minecraft:entity": {
         "description": {
             "identifier": "spimton:weeperball_2_neo_alt",
@@ -53,7 +53,10 @@
             },
             "minecraft:timer": {
                 "looping": false,
-                "time": 1.226,
+                "time": {
+                    "min": 1.226,
+                    "max": 1.226
+                },
                 "time_down_event": {
                     "event": "spimton:home"
                 }
@@ -68,12 +71,13 @@
                         }
                     },
                     "impact_damage": {
-                        "damage": [
-                            18,
-                            16
-                        ],
+                        "damage": {
+                            "min": 16,
+                            "max": 18
+                        },
                         "knockback": true,
-                        "semi_random_diff_damage": true,
+                        "difficulty_randomization": "none",
+                        "death_message_override": "death.attack.fireball",
                         "destroy_on_hit": true
                     }
                 },
@@ -81,7 +85,7 @@
                 "gravity": 0,
                 "inertia": 0.9,
                 "liquid_inertia": 0.8,
-                "anchor": 1,
+                "anchor": "middle",
                 "offset": [
                     0,
                     -0.1,
@@ -91,10 +95,7 @@
                 "catch_fire": false
             },
             "minecraft:physics": {},
-            "minecraft:pushable": {
-                "is_pushable": true,
-                "is_pushable_by_piston": true
-            },
+            "minecraft:pushable_by_block": {},
             "minecraft:conditional_bandwidth_optimization": {
                 "default_values": {
                     "max_optimized_distance": 80,

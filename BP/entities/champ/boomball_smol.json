@@ -1,5 +1,5 @@
 {
-	"format_version": "1.21.100",
+	"format_version": "1.26.70",
 	"minecraft:entity": {
 		"description": {
 			"identifier": "spimton:boomball_smol",
@@ -40,16 +40,16 @@
 						}
 					},
 					"impact_damage": {
-						"damage": [
-							20,
-							16
-						],
-						"semi_random_diff_damage": true,
-						"should_bounce": false
+						"damage": {
+							"max": 20,
+							"min": 16
+						},
+						"difficulty_randomization": "none",
+						"death_message_override": "death.attack.thrown"
 					}
 				},
 				"multiple_targets": true,
-				"anchor": 1,
+				"anchor": "middle",
 				"power": 1,
 				"inertia": 1,
 				"gravity": 0.001225,
@@ -59,7 +59,8 @@
 					0,
 					3,
 					-1
-				]
+				],
+				"should_bounce": "no"
 			},
 			"minecraft:type_family": {
 				"family": [
@@ -67,10 +68,6 @@
 				]
 			},
 			"minecraft:physics": {},
-			"minecraft:pushable": {
-				"is_pushable": false,
-				"is_pushable_by_piston": true
-			},
 			"minecraft:despawn": {
 				"despawn_from_distance": {
 					"max_distance": 128,

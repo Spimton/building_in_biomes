@@ -1,5 +1,5 @@
 {
-    "format_version": "1.21.120",
+    "format_version": "1.26.70",
     "minecraft:entity": {
         "description": {
             "identifier": "spimton:weeperball_2_neo",
@@ -25,7 +25,10 @@
             "spimton:burst": {
                 "minecraft:timer": {
                     "looping": false,
-                    "time": 5,
+                    "time": {
+                        "max": 5,
+                        "min": 5
+                    },
                     "time_down_event": {
                         "event": "minecraft:explode"
                     }
@@ -40,9 +43,13 @@
                             }
                         },
                         "impact_damage": {
-                            "damage": 25,
+                            "damage": {
+                                "min": 22,
+                                "max": 25
+                            },
                             "knockback": true,
-                            "semi_random_diff_damage": false,
+                            "difficulty_randomization": "none",
+                            "death_message_override": "death.attack.fireball",
                             "destroy_on_hit": false
                         }
                     },
@@ -52,7 +59,7 @@
                     "liquid_inertia": 0.7,
                     "uncertainty_base": 1,
                     "uncertainty_multiplier": 1,
-                    "anchor": 1,
+                    "anchor": "middle",
                     "offset": [
                         0,
                         -0.1,
@@ -66,7 +73,10 @@
         "components": {
             "minecraft:timer": {
                 "looping": true,
-                "time": 0.66,
+                "time": {
+                    "max": 0.67,
+                    "min": 0.66
+                },
                 "time_down_event": {
                     "event": "spimton:home"
                 }
@@ -98,12 +108,13 @@
                         }
                     },
                     "impact_damage": {
-                        "damage": [
-                            25,
-                            22
-                        ],
+                        "damage": {
+                            "max": 25,
+                            "min": 22
+                        },
                         "knockback": true,
-                        "semi_random_diff_damage": false,
+                        "difficulty_randomization": "none",
+                        "death_message_override": "death.attack.fireball",
                         "destroy_on_hit": true
                     }
                 },
@@ -113,7 +124,7 @@
                 "liquid_inertia": 1,
                 "uncertainty_base": 19.97,
                 "uncertainty_multiplier": 1,
-                "anchor": 1,
+                "anchor": "middle",
                 "offset": [
                     0,
                     -0.1,
@@ -123,10 +134,7 @@
                 "catch_fire": false
             },
             "minecraft:physics": {},
-            "minecraft:pushable": {
-                "is_pushable": true,
-                "is_pushable_by_piston": true
-            },
+            "minecraft:pushable_by_block": {},
             "minecraft:conditional_bandwidth_optimization": {
                 "default_values": {
                     "max_optimized_distance": 80,

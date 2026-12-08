@@ -1,5 +1,5 @@
 {
-	"format_version": "1.26.30",
+	"format_version": "1.26.70",
 	"minecraft:entity": {
 		"description": {
 			"identifier": "spimton:boomball_smoler",
@@ -36,14 +36,18 @@
 						}
 					},
 					"impact_damage": {
-						"damage": 8,
-						"semi_random_diff_damage": false,
-						"should_bounce": false
+						"damage": {
+							"min": 8,
+							"max": 9
+						},
+						"difficulty_randomization": "none",
+						"death_message_override": "death.attack.electroball"
 					}
 				},
+				"should_bounce": "no",
 				"destroy_on_hurt": false,
 				"multiple_targets": true,
-				"anchor": 1,
+				"anchor": "middle",
 				"power": 1,
 				"inertia": 0.8,
 				"gravity": 0,

@@ -1,5 +1,5 @@
 {
-    "format_version": "1.21.120",
+    "format_version": "1.26.70",
     "minecraft:entity": {
         "description": {
             "identifier": "spimton:jester_shot",
@@ -12,12 +12,13 @@
                 "minecraft:projectile": {
                     "on_hit": {
                         "impact_damage": {
-                            "damage": [
-                                1,
-                                2
-                            ],
+                            "damage": {
+                                "min": 1,
+                                "max": 2
+                            },
                             "knockback": true,
-                            "semi_random_diff_damage": false,
+                            "difficulty_randomization": "none",
+                            "death_message_override": "death.attack.thrown",
                             "destroy_on_hit": true
                         },
                         "particle_on_hit": {
@@ -32,11 +33,11 @@
                     "inertia": 1,
                     "uncertainty_base": 40,
                     "uncertainty_multiplier": 4,
-                    "anchor": 1,
+                    "anchor": "middle",
                     "shoot_target": true,
                     "hit_sound": "soul_bolt.hit",
                     "shoot_sound": "soul_bolt.shoot",
-                    "should_bounce": true,
+                    "should_bounce": "if_invulnerable",
                     "offset": [
                         0,
                         -0.1,
@@ -81,12 +82,13 @@
             "minecraft:projectile": {
                 "on_hit": {
                     "impact_damage": {
-                        "damage": [
-                            1,
-                            2
-                        ],
+                        "damage": {
+                            "min": 1,
+                            "max": 2
+                        },
                         "knockback": true,
-                        "semi_random_diff_damage": false,
+                        "difficulty_randomization": "none",
+                        "death_message_override": "death.attack.thrown",
                         "destroy_on_hit": true
                     },
                     "stick_in_ground": {
@@ -97,8 +99,8 @@
                 "gravity": 0.05,
                 "uncertainty_base": 16,
                 "uncertainty_multiplier": 4,
-                "anchor": 1,
-                "should_bounce": true,
+                "anchor": "middle",
+                "should_bounce": "if_invulnerable",
                 "offset": [
                     0,
                     -0.1,
@@ -107,10 +109,6 @@
             },
             "minecraft:physics": {},
             "minecraft:dimension_bound": {},
-            "minecraft:pushable": {
-                "is_pushable": false,
-                "is_pushable_by_piston": true
-            },
             "minecraft:damage_sensor": {
                 "triggers": {
                     "cause": "all",

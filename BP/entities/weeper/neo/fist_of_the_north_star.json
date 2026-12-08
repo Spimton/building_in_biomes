@@ -1,5 +1,5 @@
 {
-    "format_version": "1.21.120",
+    "format_version": "1.26.70",
     "minecraft:entity": {
         "description": {
             "identifier": "spimton:fist_of_the_north_star",
@@ -62,7 +62,11 @@
                         "particle_type": "crit"
                     },
                     "impact_damage": {
-                        "damage": 19
+                        "damage": {
+                            "min": 19,
+                            "max": 19
+                        },
+                        "death_message_override": "death.attack.fotns"
                     }
                 },
                 "multiple_targets": true,
@@ -71,10 +75,10 @@
                 "inertia": 1,
                 "uncertainty_base": 20,
                 "uncertainty_multiplier": 4,
-                "anchor": 1,
+                "anchor": "middle",
                 "hit_sound": "soul_bolt.hit",
                 "shoot_sound": "soul_bolt.shoot",
-                "should_bounce": false,
+                "should_bounce": "no",
                 "offset": [
                     0,
                     -0.1,
@@ -83,7 +87,10 @@
             },
             "minecraft:timer": {
                 "looping": true,
-                "time": 5,
+                "time": {
+                    "min": 5,
+                    "max": 5
+                },
                 "time_down_event": {
                     "event": "spimton:home"
                 }
@@ -99,10 +106,7 @@
             },
             "minecraft:physics": {},
             "minecraft:dimension_bound": {},
-            "minecraft:pushable": {
-                "is_pushable": false,
-                "is_pushable_by_piston": true
-            },
+            "minecraft:pushable_by_block": {},
             "minecraft:damage_sensor": {
                 "triggers": {
                     "cause": "all",

@@ -1,5 +1,5 @@
 {
-	"format_version": "1.16.0",
+	"format_version": "1.26.70",
 	"minecraft:entity": {
 		"description": {
 			"identifier": "spimton:fireball_friendly",
@@ -42,13 +42,14 @@
 						}
 					},
 					"impact_damage": {
-						"damage": [
-							9,
-							5
-						],
+						"damage": {
+							"max": 9,
+							"min": 5
+						},
 						"knockback": true,
-						"semi_random_diff_damage": false,
-						"destroy_on_hit": false
+						"difficulty_randomization": "none",
+						"destroy_on_hit": false,
+						"death_message_override": "death.attack.bay_fireball"
 					}
 				},
 				"power": 1.6,
@@ -57,7 +58,7 @@
 				"liquid_inertia": 1,
 				"uncertainty_base": 1,
 				"uncertainty_multiplier": 1,
-				"anchor": 1,
+				"anchor": "middle",
 				"offset": [
 					0,
 					-0.1,
@@ -67,10 +68,8 @@
 				"catch_fire": false
 			},
 			"minecraft:physics": {},
-			"minecraft:pushable": {
-				"is_pushable": true,
-				"is_pushable_by_piston": true
-			},
+			"minecraft:pushable_by_entity": {},
+			"minecraft:pushable_by_block": {},
 			"minecraft:conditional_bandwidth_optimization": {
 				"default_values": {
 					"max_optimized_distance": 80,

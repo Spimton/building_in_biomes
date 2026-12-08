@@ -1,11 +1,10 @@
 {
-	"format_version": "1.12.0",
+	"format_version": "1.26.70",
 	"minecraft:entity": {
 		"description": {
 			"identifier": "spimton:spike_projectile",
 			"is_spawnable": false,
 			"is_summonable": true,
-			"is_experimental": false,
 			"runtime_identifier": "snowball"
 		},
 		"components": {
@@ -36,9 +35,8 @@
 			},
 			"minecraft:physics": {},
 			"minecraft:projectile": {
-				"anchor": 1,
+				"anchor": "middle",
 				"gravity": 0.05,
-				"hit_sound": "freezer",
 				"offset": [
 					0,
 					-0.1,
@@ -48,20 +46,16 @@
 					"stick_in_ground": {
 						"shake_time": 1
 					},
-					"mob_effect": {
-						"visible": true,
-						"ambient": true,
-						"effect": "slowness",
-						"duration": 1,
-						"amplifier": 5
-					},
 					"impact_damage": {
-						"damage": 3,
+						"damage": {
+							"min": 3,
+							"max": 3
+						},
 						"destroy_on_hit": true,
 						"knockback": false,
 						"power_multiplier": 0.97,
-						"semi_random_diff_damage": true,
-						"should_bounce": false
+						"difficulty_randomization": "none",
+						"death_message_override": "death.attack.ice_spike_p"
 					},
 					"definition_event": {
 						"affect_projectile": true,
@@ -82,10 +76,8 @@
 				"destroy_on_hurt": true,
 				"multiple_targets": false,
 				"power": 2.5,
-				"should_bounce": false,
 				"stop_on_hurt": true,
 				"inertia": 0.99,
-				"semi_random_diff_damage": true,
 				"angle_offset": 0,
 				"uncertainty_base": 0,
 				"uncertainty_multiplier": 1

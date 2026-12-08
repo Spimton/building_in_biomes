@@ -1,5 +1,5 @@
 {
-	"format_version": "1.26.20",
+	"format_version": "1.26.70",
 	"minecraft:entity": {
 		"description": {
 			"identifier": "spimton:justice_hammer",
@@ -39,7 +39,10 @@
 					"value": 1
 				},
 				"minecraft:timer": {
-					"time": 10,
+					"time": {
+						"min": 10,
+						"max": 10
+					},
 					"time_down_event": {
 						"event": "spimton:bolt_player"
 					}
@@ -48,18 +51,20 @@
 					"on_hit": {
 						"stick_in_ground": {},
 						"impact_damage": {
-							"damage": [
-								2,
-								5
-							],
+							"damage": {
+								"min": 2,
+								"max": 5
+							},
+							"power_multiplier": 2,
 							"knockback": true,
-							"should_bounce": true,
-							"semi_random_diff_damage": true
+							"difficulty_randomization": "none",
+							"death_message_override": "death.attack.hammer_justice"
 						}
 					},
+					"should_bounce": "if_invulnerable",
 					"isolated_physics": true,
 					"multiple_targets": true,
-					"anchor": 1,
+					"anchor": "middle",
 					"power": 0.67,
 					"inertia": 1,
 					"gravity": 0.001225,
@@ -92,19 +97,20 @@
 						}
 					},
 					"impact_damage": {
-						"damage": [
-							122,
-							122
-						],
+						"damage": {
+							"min": 122,
+							"max": 122
+						},
 						"destroy_on_hit": false,
-						"semi_random_diff_damage": true,
-						"should_bounce": false
+						"difficulty_randomization": "none",
+						"death_message_override": "death.attack.hammer_justice"
 					},
 					"stick_in_ground": {}
 				},
+				"should_bounce": "no",
 				"isolated_physics": true,
 				"multiple_targets": true,
-				"anchor": 1,
+				"anchor": "middle",
 				"power": 0.66,
 				"inertia": 1,
 				"gravity": 0.01225,

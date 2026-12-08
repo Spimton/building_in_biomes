@@ -1,5 +1,5 @@
 {
-	"format_version": "1.16.0",
+	"format_version": "1.26.70",
 	"minecraft:entity": {
 		"description": {
 			"identifier": "spimton:electroball",
@@ -27,12 +27,13 @@
 						}
 					},
 					"impact_damage": {
-						"damage": [
-							4,
-							2
-						],
+						"damage": {
+							"min": 4,
+							"max": 2
+						},
 						"knockback": false,
-						"semi_random_diff_damage": false,
+						"difficulty_randomization": "none",
+						"death_message_override": "death.attack.electroball",
 						"destroy_on_hit": true
 					}
 				},
@@ -42,7 +43,7 @@
 				"liquid_inertia": 1,
 				"uncertainty_base": 15,
 				"uncertainty_multiplier": 1,
-				"anchor": 1,
+				"anchor": "middle",
 				"offset": [
 					0,
 					-0.5,
@@ -52,10 +53,8 @@
 				"catch_fire": false
 			},
 			"minecraft:physics": {},
-			"minecraft:pushable": {
-				"is_pushable": true,
-				"is_pushable_by_piston": true
-			},
+			"minecraft:pushable_by_entity": {},
+			"minecraft:pushable_by_block": {},
 			"minecraft:despawn": {
 				"despawn_from_distance": {
 					"max_distance": 128,

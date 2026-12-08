@@ -17,7 +17,7 @@
 				"controller.render.arrow"
 			],
 			"animations": {
-				"move": "animation.spear.move"
+				"move": "animation.fotns.rotate"
 			},
 			"scripts": {
 				"pre_animation": [

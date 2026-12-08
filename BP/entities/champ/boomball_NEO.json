@@ -1,5 +1,5 @@
 {
-	"format_version": "1.21.130",
+	"format_version": "1.26.70",
 	"minecraft:entity": {
 		"description": {
 			"identifier": "spimton:boomball_neo",
@@ -43,12 +43,13 @@
 						}
 					},
 					"impact_damage": {
-						"damage": [
-							48,
-							60
-						],
+						"damage": {
+							"min": 48,
+							"max": 60
+						},
 						"knockback": true,
-						"semi_random_diff_damage": false,
+						"difficulty_randomization": "none",
+						"death_message_override": "death.attack.bay_fireball",
 						"destroy_on_hit": false
 					}
 				},
@@ -58,7 +59,7 @@
 				"liquid_inertia": 0.8,
 				"uncertainty_base": 1,
 				"uncertainty_multiplier": 1,
-				"anchor": 1,
+				"anchor": "middle",
 				"offset": [
 					0,
 					-1,
@@ -69,10 +70,10 @@
 			},
 			"minecraft:timer": {
 				"looping": true,
-				"time": [
-					2,
-					4
-				],
+				"time": {
+					"min": 2,
+					"max": 4
+				},
 				"time_down_event": {
 					"event": "spimton:change_trajectory"
 				}
@@ -83,10 +84,8 @@
 				]
 			},
 			"minecraft:physics": {},
-			"minecraft:pushable": {
-				"is_pushable": true,
-				"is_pushable_by_piston": true
-			},
+			"minecraft:pushable_by_entity": {},
+			"minecraft:pushable_by_block": {},
 			"minecraft:conditional_bandwidth_optimization": {
 				"default_values": {
 					"max_optimized_distance": 80,
