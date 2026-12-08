@@ -1282,7 +1282,7 @@
 									"target": "target"
 								},
 								"trigger": "spimton:column"
-							},
+							}
 						]
 					}
 				]

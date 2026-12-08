@@ -1,4 +1,4 @@
-{
+/*{
     "format_version": "1.13.0",
     "minecraft:feature_rules": {
         "description": {
@@ -25,7 +25,7 @@
             "y": {
                 "extent": [
                     11,
-                    20 //Makes the structure generate between y11 and y50
+                    20 //Makes the structure generate between y11 and y20
                 ],
                 "distribution": "uniform"
             },
@@ -42,4 +42,4 @@
             }
         }
     }
-}
+}*/

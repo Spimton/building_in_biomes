@@ -45,6 +45,7 @@
                     ]
                 },
                 "spimton:invincibilty_attack": {
+                    "client_sync": false,
                     "default": false,
                     "type": "bool"
                 }

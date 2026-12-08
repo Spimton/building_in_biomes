@@ -32,18 +32,35 @@
                     "entity_types": [
                         {
                             "filters": {
-                                "none_of": [
+                                "all_of": [
                                     {
                                         "test": "is_family",
                                         "subject": "other",
+                                        "operator": "!=",
                                         "value": "inanimate"
                                     },
                                     {
                                         "test": "is_family",
                                         "subject": "other",
-                                        "value": "ratto",
+                                        "operator": "!=",
+                                        "value": "ratto"
                                     }
                                 ]
+                            },
+                            "max_dist": 48
+                        }
+                    ]
+                },
+                "minecraft:behavior.nearest_prioritized_attackable_target": {
+                    "priority": 2,
+                    "must_see": true,
+                    "must_see_forget_duration": 40,
+                    "entity_types": [
+                        {
+                            "filters": {
+                                "test": "is_family",
+                                "value": "player",
+                                "subject": "other"
                             },
                             "max_dist": 24
                         }

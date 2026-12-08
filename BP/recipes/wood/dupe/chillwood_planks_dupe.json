@@ -1,0 +1,32 @@
+{
+    "format_version": "1.21.100",
+    "minecraft:recipe_shaped": {
+        "description": {
+            "identifier": "spimton:chillwood_planks_dupe"
+        },
+        "assume_symmetry": false,
+        "pattern": [
+            "###",
+            "#@#",
+            "###"
+        ],
+        "tags": [
+            "crafting_table"
+        ],
+        "unlock": {
+            "context": "PlayerHasManyItems"
+        },
+        "key": {
+            "#": {
+                "item": "pale_oak_planks"
+            },
+            "@": {
+                "item": "spimton:permafrost_essence"
+            }
+        },
+        "result": {
+            "item": "spimton:chillwood_planks",
+            "count": 8
+        }
+    }
+}

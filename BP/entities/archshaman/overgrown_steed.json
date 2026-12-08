@@ -1,5 +1,5 @@
 {
-    "format_version": "1.21.0",
+    "format_version": "1.21.100",
     "minecraft:entity": {
         "description": {
             "identifier": "spimton:overgrown_steed",
@@ -15,10 +15,11 @@
                     "triggers": [
                         {
                             "cause": "all",
-                            "deals_damage": false
+                            "deals_damage": "no"
                         }
                     ]
                 },
+                "minecraft:cannot_be_attacked": {},
                 "minecraft:behavior.nearest_attackable_target": {
                     "priority": 8,
                     "entity_types": [
@@ -166,10 +167,16 @@
             },
             "spimton:tamed": {
                 "minecraft:leashable": {
-                    "can_be_stolen": false,
-                    "soft_distance": 4,
-                    "hard_distance": 5,
-                    "max_distance": 10
+                    "presets": [
+                        {
+                            "filter": {
+                                "test": "is_family",
+                                "subject": "other",
+                                "value": "happy_ghast"
+                            },
+                            "spring_type": "quad_dampened"
+                        }
+                    ]
                 },
                 "minecraft:is_tamed": {},
                 "minecraft:is_saddled": {},
@@ -273,7 +280,7 @@
                                 "value": "lightning"
                             }
                         },
-                        "deals_damage": false
+                        "deals_damage": "no"
                     }
                 }
             },
@@ -390,7 +397,7 @@
                 "triggers": [
                     {
                         "cause": "magic",
-                        "deals_damage": false
+                        "deals_damage": "no"
                     }
                 ]
             },
