@@ -47,7 +47,7 @@
 				"should_bounce": "no",
 				"destroy_on_hurt": false,
 				"multiple_targets": true,
-				"anchor": "middle",
+				"anchor": "eye_height",
 				"power": 1,
 				"inertia": 0.8,
 				"gravity": 0,

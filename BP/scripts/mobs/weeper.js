@@ -373,7 +373,7 @@ world.afterEvents.dataDrivenEntityTrigger.subscribe(data => {
                 }
                 break;
             case "spimton:shoot_tele":
-                shootSpread(entity, 120, 5, 0.5, "spimton:weeperball_2_neo", "spimton:weeper_target")
+                shootSpread(entity, 120, 5, 0.5, "spimton:weeperball_2_neo", "spimton:weeper_target", 0)
                 break;
             case "spimton:shoot_tele_distance":
                 entity.dimension.spawnParticle("spimton:lightning_blast_weeper", entity.getHeadLocation())
@@ -387,12 +387,13 @@ world.afterEvents.dataDrivenEntityTrigger.subscribe(data => {
                     const dz = damagee.location.z - entity.location.z;
                     const dy = damagee.location.y - entity.location.y;
                     const distance = Math.hypot(dz, dx, dy);
-                    const damage = ((WeeperConfig.shockwaveBaseDamage + WeeperConfig.shockwaveDamageMultiplier * absorbed) / (1 + distance * WeeperConfig.shochwaveDistanceDamageModifier));
+                    const damage = ((WeeperConfig.shockwaveBaseDamage + WeeperConfig.shockwaveDamageMultiplier * absorbed) / (1 + distance * WeeperConfig.shochwaveDistanceDamageModifier)) + damagee.getComponent("health").effectiveMax * WeeperConfig.shockwaveHpDamage;
                     if (damage > 0) damagee.applyDamage(damage, { damagingEntity: entity, cause: "entityAttack" });
-                    damagee.applyKnockback({
+                    damagee.applyImpulse({
                         x: dx / distance * 1.997,
-                        z: dx / distance * 1.997
-                    }, dy / distance + 1)
+                        z: dz / distance * 1.997,
+                        y: 0.35
+                    })
 
                 };
                 entity.setDynamicProperty("spimton:weeper_impulse_absorption", 0)
@@ -709,6 +710,35 @@ world.beforeEvents.entityHurt.subscribe((event) => {
 
         );
         event.damage = resolveRangedDamage(event.damage, distance, ChampConfig);
+    }
+    if (event.hurtEntity.typeId === "spimton:overgrown_archshaman" && !ConfigEntity.archshamanConfig.counterBypassSource.includes(event.damageSource.cause)) {
+        console.warn("§6Save?")
+        const health = event.hurtEntity.getComponent("health");
+        if (health.currentValue - event.damage <= 0) {
+            console.warn("§6Death case")
+            if (event.hurtEntity.getProperty("spimton:is_countering")) {
+                if (event.damage == 1) event.damage = 0
+                else event.damage = health.currentValue - 1;
+
+            }
+            else {
+                const suns = event.hurtEntity.dimension.getEntities({ maxDistance: 32, location: event.hurtEntity.location, type: "spimton:sun" })
+                if (suns.length > 0) {
+                    if (event.damage == 1) event.damage = 0
+                    else event.damage = health.currentValue - 1;
+                    system.run(() => {
+
+                        event.hurtEntity.addEffect("instant_damage", 1, { amplifier: suns.length * 2 })
+                        event.hurtEntity.addEffect("resistance", 100, { amplifier: 4 })
+
+                        event.hurtEntity.runCommand("function mob/overgrown/dialog_save");
+                        event.hurtEntity.dimension.spawnParticle("minecraft:totem_particle", event.hurtEntity.getHeadLocation());
+                        event.hurtEntity.dimension.playSound("random.totem", event.hurtEntity.location)
+                    });
+                }
+            }
+
+        }
     };
 
 });

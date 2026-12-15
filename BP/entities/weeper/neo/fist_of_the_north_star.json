@@ -75,7 +75,7 @@
                 "inertia": 1,
                 "uncertainty_base": 20,
                 "uncertainty_multiplier": 4,
-                "anchor": "middle",
+                "anchor": "eye_height",
                 "hit_sound": "soul_bolt.hit",
                 "shoot_sound": "soul_bolt.shoot",
                 "should_bounce": "no",

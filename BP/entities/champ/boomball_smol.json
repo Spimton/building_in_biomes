@@ -49,7 +49,7 @@
 					}
 				},
 				"multiple_targets": true,
-				"anchor": "middle",
+				"anchor": "eye_height",
 				"power": 1,
 				"inertia": 1,
 				"gravity": 0.001225,

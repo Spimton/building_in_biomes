@@ -6,13 +6,11 @@
 			"min_engine_version": "1.10.0",
 			"materials": {
 				"default": "entity_alphatest",
-				"armor": "wither_boss_armor"
+				"armor": "piper_buff"
 			},
 			"textures": {
 				"default": "textures/entity/overgrown_archshaman",
-				"armor_1": "textures/entity/piper_buff/archshaman_armor_1",
-				"armor_2": "textures/entity/piper_buff/archshaman_armor_2",
-				"armor_3": "textures/entity/piper_buff/archshaman_armor_3"
+				"armor": "textures/entity/piper_buff/piper_buff_grayscale"
 			},
 			"geometry": {
 				"default": "geometry.archshaman",
@@ -23,6 +21,11 @@
 				"animate": [
 					"controller_general",
 					"controller_move"
+				],
+				"pre_animation": [
+					"variable.piperbuff_red = query.property('spimton:phase') == 1 ? (69 / 255) : (query.property('spimton:phase') == 2 ? 1 : (query.property('spimton:phase') == 3 ? 1 : 0));",
+					"variable.piperbuff_green = query.property('spimton:phase') == 1 ? 1 : (query.property('spimton:phase') == 2 ? (223/255) : (query.property('spimton:phase') == 3 ? (102/255) : 0));",
+					"variable.piperbuff_blue = 0;"
 				]
 			},
 			"animations": {

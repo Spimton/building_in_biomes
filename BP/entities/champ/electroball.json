@@ -43,7 +43,7 @@
 				"liquid_inertia": 1,
 				"uncertainty_base": 15,
 				"uncertainty_multiplier": 1,
-				"anchor": "middle",
+				"anchor": "eye_height",
 				"offset": [
 					0,
 					-0.5,

@@ -346,8 +346,9 @@ export const ConfigEntity = {
         shockwaveBaseRadius: 6.6,
         shockwaveRadiusMultiplier: 0.1997,
         shockwaveBaseDamage: 19.97,
-        shockwaveDamageMultiplier: 6.6,
-        shochwaveDistanceDamageModifier: 0.01225,
+        shockwaveHpDamage: 0.1225,
+        shockwaveDamageMultiplier: 3.3,
+        shochwaveDistanceDamageModifier: 0.035,
         shockwaveDistanceKnockbackModifier: 2,
         creeperDamageMultiplier: 5,
         creepieDamageMultiplier: 1,
@@ -371,7 +372,22 @@ export const ConfigEntity = {
         maxRandomBayRadius: 32,
         randomBayInterval: 20,
         minRandomBayRadius: 8,
-        archieFogRange: 64
+        archieFogRange: 64,
+        knockbackRange: 7,
+        knockbackDamage: 6,
+        knockbackImpulse: 1.225,
+        knockbackYImpulse: 0.35,
+        knockbackHpDamage: 0.1225,
+        counterAddDamage: 3,
+        counterDamageCause: "thorns",
+        counterHpDamage: 0.1225,
+        counterBypassSource: [
+            "none",
+            "override",
+            "void",
+            "selfDestruct"
+        ],
+
     },
     championConfig: {
         rangedDamageBypassSource: [
@@ -386,7 +402,10 @@ export const ConfigEntity = {
         rangedReductionPerBlock: 0.066,
         rangedDamageMinimumMultiplierAllow: true,
         proportionalReduction: false,
-        rangedSubtractionPerBlock: 1.225
+        rangedSubtractionPerBlock: 1.225,
+        meleeHpDamage: 0.1225,
+        meleeBaseDamage: 16,
+        meleeAdditionalDamage: 2
 
     }
 }

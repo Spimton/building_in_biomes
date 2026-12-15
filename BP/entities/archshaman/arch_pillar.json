@@ -1,0 +1,231 @@
+{
+    "format_version": "1.21.100",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "spimton:arch_pillar",
+            "is_spawnable": false,
+            "is_summonable": true,
+            "is_experimental": false,
+            "properties": {
+                "spimton:size": {
+                    "default": "random",
+                    "type": "enum",
+                    "values": [
+                        "random",
+                        "one",
+                        "two"
+                    ]
+                }
+            }
+        },
+        "component_groups": {
+            "spimton:despawn": {
+                "minecraft:mark_variant": {
+                    "value": 0
+                },
+                "minecraft:instant_despawn": {}
+            },
+            "spimton:size_1": {
+                "minecraft:timer": {
+                    "time": 2.9,
+                    "time_down_event": {
+                        "event": "spimton:desp"
+                    }
+                },
+                "minecraft:mark_variant": {
+                    "value": 1
+                },
+                "minecraft:is_collidable": {},
+                "minecraft:collision_box": {
+                    "width": 1,
+                    "height": 2
+                }
+            },
+            "spimton:size_2": {
+                "minecraft:timer": {
+                    "time": 2.9,
+                    "time_down_event": {
+                        "event": "spimton:desp"
+                    }
+                },
+                "minecraft:mark_variant": {
+                    "value": 2
+                },
+                "minecraft:is_collidable": {},
+                "minecraft:collision_box": {
+                    "width": 1,
+                    "height": 3
+                }
+            }
+        },
+        "components": {
+            "minecraft:fire_immune": {},
+            "minecraft:cannot_be_attacked": {},
+            "minecraft:health": {
+                "value": 22,
+                "max": 22,
+                "min": 1
+            },
+            "minecraft:timer": {
+                "time": [
+                    0.2,
+                    0.3
+                ],
+                "time_down_event": {
+                    "event": "spimton:attack"
+                }
+            },
+            "minecraft:type_family": {
+                "family": [
+                    "inanimate",
+                    "spimton:archshaman"
+                ]
+            },
+            "minecraft:movement": {
+                "value": 0
+            },
+            "minecraft:physics": {
+                "has_gravity": true
+            },
+            "minecraft:pushable": {
+                "is_pushable": false,
+                "is_pushable_by_piston": false
+            },
+            "minecraft:collision_box": {
+                "width": 0.1,
+                "height": 0.1
+            },
+            "minecraft:knockback_resistance": {
+                "value": 1.0
+            },
+            "minecraft:mark_variant": {
+                "value": 0
+            },
+            "minecraft:mob_effect_immunity": {
+                "mob_effects": [
+                    "poison",
+                    "wither",
+                    "fatal_poison",
+                    "levitation"
+                ]
+            },
+            "minecraft:on_death": {
+                "event": "spimton:desp"
+            },
+            "minecraft:damage_sensor": {
+                "triggers": [
+                    {
+                        "cause": "all",
+                        "deals_damage": "no"
+                    }
+                ]
+            }
+        },
+        "events": {
+            "minecraft:entity_spawned": {
+                "set_property": {
+                    "spimton:size": "random"
+                }
+            },
+            "spimton:size_1": {
+                "set_property": {
+                    "spimton:size": "one"
+                }
+            },
+            "spimton:size_2": {
+                "set_property": {
+                    "spimton:size": "two"
+                }
+            },
+            "spimton:random_placement_1": {
+                "queue_command": {
+                    "command": [
+                        "spreadplayers ~ ~ 6 32 @s ~8",
+                        "event entity @s spimton:size_1"
+                    ]
+                }
+            },
+            "spimton:random_placement_2": {
+                "queue_command": {
+                    "command": [
+                        "spreadplayers ~ ~ 6 32 @s ~8",
+                        "event entity @s spimton:size_2"
+                    ]
+                }
+            },
+            "spimton:desp": {
+                "add": {
+                    "component_groups": [
+                        "spimton:despawn"
+                    ]
+                }
+            },
+            "spimton:attack": {
+                "sequence": [
+                    {
+                        "filters": {
+                            "test": "enum_property",
+                            "domain": "spimton:size",
+                            "subject": "self",
+                            "value": "random"
+                        },
+                        "randomize": [
+                            {
+                                "trigger": "spimton:add_size_1",
+                                "weight": 1
+                            },
+                            {
+                                "trigger": "spimton:add_size_2",
+                                "weight": 1
+                            }
+                        ]
+                    },
+                    {
+                        "filters": {
+                            "test": "enum_property",
+                            "domain": "spimton:size",
+                            "subject": "self",
+                            "value": "one"
+                        },
+                        "trigger": "spimton:add_size_1"
+                    },
+                    {
+                        "filters": {
+                            "test": "enum_property",
+                            "domain": "spimton:size",
+                            "subject": "self",
+                            "value": "two"
+                        },
+                        "trigger": "spimton:add_size_2"
+                    }
+                ]
+            },
+            "spimton:add_size_1": {
+                "add": {
+                    "component_groups": [
+                        "spimton:size_1"
+                    ]
+                },
+                "queue_command": {
+                    "command": [
+                        "playanimation @s animation.arch_pillar.erect_1",
+                        "playsound mob.arch_pillar.activate"
+                    ]
+                }
+            },
+            "spimton:add_size_2": {
+                "add": {
+                    "component_groups": [
+                        "spimton:size_2"
+                    ]
+                },
+                "queue_command": {
+                    "command": [
+                        "playanimation @s animation.arch_pillar.erect_2",
+                        "playsound mob.arch_pillar.activate"
+                    ]
+                }
+            }
+        }
+    }
+}

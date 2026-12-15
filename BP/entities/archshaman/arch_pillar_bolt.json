@@ -1,0 +1,118 @@
+{
+    "format_version": "1.21.120",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "spimton:arch_pillar_bolt",
+            "is_spawnable": false,
+            "is_summonable": true,
+            "runtime_identifier": "arrow"
+        },
+        "component_groups": {
+            "spimton:explode": {
+                "minecraft:explode": {
+                    "breaks_blocks": true,
+                    "destroy_affected_by_griefing": true,
+                    "fuse_length": 0,
+                    "fuse_lit": true,
+                    "causes_fire": true,
+                    "damage_scaling": 0.88,
+                    "power": 3.5
+                }
+            }
+        },
+        "components": {
+            "minecraft:despawn": {
+                "despawn_from_simulation_edge": true
+            },
+            "minecraft:type_family": {
+                "family": [
+                    "inanimate"
+                ]
+            },
+            "minecraft:collision_box": {
+                "width": 0.66,
+                "height": 0.66
+            },
+            "minecraft:cannot_be_attacked": {},
+            "minecraft:hurt_on_condition": {
+                "damage_conditions": [
+                    {
+                        "filters": {
+                            "test": "in_lava",
+                            "subject": "self",
+                            "operator": "==",
+                            "value": true
+                        },
+                        "cause": "lava",
+                        "damage_per_tick": 4
+                    }
+                ]
+            },
+            "minecraft:projectile": {
+                "on_hit": {
+                    "impact_damage": {
+                        "damage": [
+                            15,
+                            16
+                        ],
+                        "knockback": true,
+                        "power_multiplier": 0.66,
+                        "semi_random_diff_damage": false,
+                        "destroy_on_hit": false
+                    },
+                    "definition_event": {
+                        "event_trigger": {
+                            "target": "self",
+                            "event": "minecraft:on_prime"
+                        }
+                    },
+                    "stick_in_ground": {
+                        "shake_time": 0.35
+                    }
+                },
+                "multiple_targets": false,
+                "power": 1.6,
+                "gravity": 0,
+                "anchor": 1,
+                "should_bounce": true,
+                "offset": [
+                    0,
+                    -0.1,
+                    0
+                ]
+            },
+            "minecraft:physics": {},
+            "minecraft:dimension_bound": {},
+            "minecraft:pushable": {
+                "is_pushable": false,
+                "is_pushable_by_piston": true
+            },
+            "minecraft:damage_sensor": {
+                "triggers": {
+                    "cause": "all",
+                    "deals_damage": "no"
+                }
+            },
+            "minecraft:health": {
+                "max": 1,
+                "value": 1
+            },
+            "minecraft:conditional_bandwidth_optimization": {
+                "default_values": {
+                    "max_optimized_distance": 80.0,
+                    "max_dropped_ticks": 7,
+                    "use_motion_prediction_hints": true
+                }
+            }
+        },
+        "events": {
+            "minecraft:on_prime": {
+                "add": {
+                    "component_groups": [
+                        "spimton:explode"
+                    ]
+                }
+            }
+        }
+    }
+}

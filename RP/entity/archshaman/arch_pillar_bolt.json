@@ -1,0 +1,38 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "spimton:arch_pillar_bolt",
+            "materials": {
+                "default": "spider"
+            },
+            "textures": {
+                "default": "textures/entity/arch_pillar_bolt"
+            },
+            "geometry": {
+                "default": "geometry.soul_bolt"
+            },
+            "animations": {
+                "move": "animation.sprojectile.face",
+                "particle": "animation.projectile.particle"
+            },
+            "scripts": {
+                "pre_animation": [
+                    "variable.shake = query.shake_time - query.frame_alpha;",
+                    "variable.shake_power = variable.shake > 0.0 ? -Math.sin(variable.shake * 200.0) * variable.shake : 0.0;"
+                ],
+                "scale": "2.0",
+                "animate": [
+                    "move",
+                    "particle"
+                ]
+            },
+            "particle_effects": {
+                "projectile_effect": "spimton:grand_flame_single"
+            },
+            "render_controllers": [
+                "controller.render.arrow"
+            ]
+        }
+    }
+}

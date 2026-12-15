@@ -388,13 +388,17 @@
 				"sounds/mob/bluestone_golem/stepshort5"
 			]
 		},
-		"sfx.beam_pillar": {
+		"mob.arch_pillar.activate": {
 			"sounds": [
-				"sounds/sfx/beam_pillar"
+				{
+					"name": "sounds/mob/arch_pillar/arch_pillar_activate",
+					"load_on_low_memory": true,
+					"volume": 1,
+					"stream": false
+				}
 			],
 			"category": "hostile",
-			"max_distance": 48,
-			"min_distance": 0
+			"max_distance": 16
 		},
 		"sfx.multisweep": {
 			"sounds": [
@@ -403,6 +407,13 @@
 			"category": "neutral",
 			"max_distance": 48,
 			"min_distance": 0
+		},
+		"sfx.beam_pillar": {
+			"sounds": [
+				"sounds/sfx/beam_pillar"
+			],
+			"category": "hostile",
+			"max_distance": 32
 		}
 	}
 }

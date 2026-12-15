@@ -75,7 +75,7 @@
 			"spimton:hammertime": {
 				"queue_command": {
 					"command": [
-						"damage @e[family=!inanimate,type=!spimton:justice_champion,x=~-0.5,dx=1,y=~-28,dy=56,z=~-0.5,dz=1] 18 none",
+						"damage @e[family=!inanimate,type=!spimton:justice_champion,x=~-0.5,dx=1,y=~-28,dy=56,z=~-0.5,dz=1] 8 override",
 						"playsound item.trident.thunder",
 						"particle spimton:hammer_flash",
 						"event entity @s spimton:desp"

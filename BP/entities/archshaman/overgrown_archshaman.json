@@ -48,6 +48,11 @@
 						"spells",
 						"spiral"
 					]
+				},
+				"spimton:is_countering": {
+					"client_sync": false,
+					"default": false,
+					"type": "bool"
 				}
 			}
 		},
@@ -152,7 +157,17 @@
 				"minecraft:mark_variant": {
 					"value": 1
 				},
-				"minecraft:behavior.knockback_roar": {
+				"minecraft:timer": {
+					"looping": true,
+					"time": 3,
+					"time_down_event": {
+						"event": "spimton:randomize",
+						"filters": {
+							"test": "has_target"
+						}
+					}
+				}
+				/*"minecraft:behavior.knockback_roar": {
 					"attack_time": 0.5,
 					"duration": 1,
 					"damage_filters": [
@@ -204,6 +219,18 @@
 					"knockback_horizontal_strength": 8,
 					"priority": 1,
 					"cooldown_time": 10
+				}*/
+			},
+			"spimton:counter": {
+				"minecraft:timer": {
+					"looping": true,
+					"time": 3,
+					"time_down_event": {
+						"event": "spimton:randomize",
+						"filters": {
+							"test": "has_target"
+						}
+					}
 				}
 			},
 			"minecraft:default_targeting": {
@@ -268,7 +295,7 @@
 					"def": "spimton:fireball_friendly"
 				},
 				"minecraft:behavior.ranged_attack": {
-					"priority": 1,
+					"priority": 3,
 					"burst_shots": 10,
 					"burst_interval": 0.9,
 					"attack_interval": 1,
@@ -448,7 +475,7 @@
 			},
 			"spimton:summonahh": {
 				"minecraft:behavior.summon_entity": {
-					"priority": 3,
+					"priority": 2,
 					"summon_choices": [
 						{
 							"min_activation_range": 1,
@@ -1941,15 +1968,7 @@
 				"trigger": "spimton:change"
 			},
 			"spimton:change": {
-				"add": {
-					"component_groups": [
-						"spimton:roor"
-					]
-				},
-				"queue_command": {
-					"target": "self",
-					"command": "playanimation @s animation.archshaman.roaring none 3"
-				},
+				"trigger": "spimton:random_mid_move",
 				"remove": {
 					"component_groups": [
 						"spimton:shootah",
@@ -1971,7 +1990,7 @@
 							"command": [
 								"scoreboard players add @s mih_treshold 300",
 								"scoreboard players set @s mih_time 0",
-								"effect @s instant_damage 4 5 true",
+								"effect @s instant_damage 10 2 true",
 								"function mob/overgrown/dialog_mih"
 							]
 						}
@@ -2019,9 +2038,17 @@
 						}
 					},
 					{
+						"set_property": {
+							"spimton:is_countering": false
+						},
 						"remove": {
 							"component_groups": [
-								"spimton:roor"
+								"spimton:roor",
+								"spimton:counter",
+								"spimton:shootah",
+								"spimton:summonahh",
+								"spimton:gooners",
+								"spimton:spiral"
 							]
 						}
 					},
@@ -2162,6 +2189,45 @@
 					}
 				]
 			},
+			"spimton:random_mid_move": {
+				"randomize": [
+					{
+						"add": {
+							"component_groups": [
+								"spimton:roor"
+							]
+						},
+						"queue_command": {
+							"target": "self",
+							"command": [
+								"playanimation @s animation.archshaman.roaring none 3",
+								"effect @s slowness 3 6 true",
+								"particle spimton:archshaman_preroar ~ ~1 ~"
+							]
+						},
+						"trigger": "spimton:roar_trigger",
+						"weight": 2
+					},
+					{
+						"add": {
+							"component_groups": [
+								"spimton:counter"
+							]
+						},
+						"queue_command": {
+							"target": "self",
+							"command": [
+								"playanimation @s animation.archshaman.counter none 3",
+								"effect @s slowness 3 6 true",
+								"particle minecraft:totem_particle ~ ~1 ~",
+								"function mob/overgrown/dialog_counter"
+							]
+						},
+						"trigger": "spimton:counter_trigger",
+						"weight": 2
+					}
+				]
+			},
 			"spimton:health_3": {
 				"set_property": {
 					"spimton:phase": 1
@@ -2267,7 +2333,9 @@
 				"queue_command": {
 					"command": "scriptevent spimton:archshaman_spiral"
 				}
-			}
+			},
+			"spimton:roar_trigger": {},
+			"spimton:counter_trigger": {}
 		}
 	}
 }

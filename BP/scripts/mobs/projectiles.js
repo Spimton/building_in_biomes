@@ -1,6 +1,7 @@
 import { world, system, EntityComponentTypes, EntityProjectileComponent, CustomCommandParamType, CommandPermissionLevel, CustomCommandError, CustomCommandStatus, DimensionTypes } from '@minecraft/server'
 import { updateItemDurability } from "../folder2/updateDurability.js";
 import { shootAroundHead } from "./weeper.js";
+import { ConfigEntity } from "../CONFIG.js";
 
 
 
@@ -608,7 +609,12 @@ system.afterEvents.scriptEventReceive.subscribe((data) => {
                     y: (entity.location.y - sourceEntity.location.y) / (viktor + 0.00001) * 4,
                     z: (entity.location.z - sourceEntity.location.z) / (viktor + 0.00001) * 4
                 });
-                entity.applyDamage(22, { damagingEntity: sourceEntity, cause: "entityAttack" })
+                let damage = ConfigEntity.championConfig.meleeBaseDamage;
+                if (sourceEntity.typeId === "spimton:unbreakable_diamond") {
+                    let hp = entity.getComponent("health").effectiveMax;
+                    damage += (hp * ConfigEntity.championConfig.meleeHpDamage + ConfigEntity.championConfig.meleeAdditionalDamage);
+                }
+                entity.applyDamage(damage, { damagingEntity: sourceEntity, cause: "entityAttack" })
 
 
             }
@@ -776,7 +782,7 @@ function rotateHorizontal(direction, angleDegrees) {
     };
 }
 
-export function shootSpread(player, spreadDegrees, projectileCount, speed, projectileId, tag) { //Speed = 3
+export function shootSpread(player, spreadDegrees, projectileCount, speed, projectileId, tag, height = 3) { //Speed = 3
     let direction = player.getViewDirection();
     let head = player.getHeadLocation();
     const dimension = player.dimension;
@@ -791,7 +797,7 @@ export function shootSpread(player, spreadDegrees, projectileCount, speed, proje
             const fromE = player.getHeadLocation();
             direction = {
                 x: to.x - fromE.x,
-                y: to.y - fromE.y - 2.5,
+                y: (to.y + entity.location.y) / 2 - (fromE.y + height),
                 z: to.z - fromE.z,
             };
             const length = Math.sqrt(
@@ -806,7 +812,7 @@ export function shootSpread(player, spreadDegrees, projectileCount, speed, proje
             head = {
                 x: fromE.x,
                 z: fromE.z,
-                y: fromE.y + 3
+                y: fromE.y + height
             };
         };
     };
@@ -1033,3 +1039,127 @@ system.beforeEvents.startup.subscribe(({ customCommandRegistry }) => {
         }
     );
 });
+
+
+
+
+
+export function spawnSphereProjectiles(
+    entity,
+    number,
+    speed,
+    radius,
+    delay,
+    entityId,
+    angle,
+    rotation = 0
+) {
+    if (!entity?.isValid) return;
+    if (number <= 0 || radius < 0 || delay < 1) return;
+    if (angle < 0 || angle > 180) return;
+
+    const dimension = entity.dimension;
+    const maxAngle = angle * Math.PI / 180;
+
+    // convert axis rotations to radians
+
+    // calculate the rotated axis
+    const tilt = rotation * Math.PI / 180;
+    const yaw = Math.random() * Math.PI * 2;
+
+    const axis = {
+        x: Math.sin(tilt) * Math.cos(yaw),
+        y: Math.cos(tilt),
+        z: Math.sin(tilt) * Math.sin(yaw)
+    };
+
+    let spawned = 0;
+
+    const intervalId = system.runInterval(() => {
+        if (!entity.isValid) {
+            system.clearRun(intervalId);
+            return;
+        }
+
+        const center = entity.location;
+
+        // random point inside the spherical cap
+        const theta = Math.random() * Math.PI * 2;
+        const cosPhi = 1 - Math.random() * (1 - Math.cos(maxAngle));
+        const sinPhi = Math.sqrt(1 - cosPhi * cosPhi);
+
+        // generate a random direction relative to the original Y axis
+        const local = {
+            x: sinPhi * Math.cos(theta),
+            y: cosPhi,
+            z: sinPhi * Math.sin(theta)
+        };
+
+        // build an orthonormal basis around the rotated axis
+        const reference = Math.abs(axis.y) < 0.999
+            ? { x: 0, y: 1, z: 0 }
+            : { x: 1, y: 0, z: 0 };
+
+        const cross = {
+            x: reference.y * axis.z - reference.z * axis.y,
+            y: reference.z * axis.x - reference.x * axis.z,
+            z: reference.x * axis.y - reference.y * axis.x
+        };
+
+        const crossLength = Math.sqrt(
+            cross.x ** 2 + cross.y ** 2 + cross.z ** 2
+        );
+
+        const right = {
+            x: cross.x / crossLength,
+            y: cross.y / crossLength,
+            z: cross.z / crossLength
+        };
+
+        const forward = {
+            x: axis.y * right.z - axis.z * right.y,
+            y: axis.z * right.x - axis.x * right.z,
+            z: axis.x * right.y - axis.y * right.x
+        };
+
+        // rotate the local point into world coordinates
+        const direction = {
+            x: right.x * local.x + axis.x * local.y + forward.x * local.z,
+            y: right.y * local.x + axis.y * local.y + forward.y * local.z,
+            z: right.z * local.x + axis.z * local.y + forward.z * local.z
+        };
+
+        const position = {
+            x: center.x + radius * direction.x,
+            y: center.y + radius * direction.y,
+            z: center.z + radius * direction.z
+        };
+
+        try {
+            console.warn(`Spawn position: ${position.x}, ${position.y}, ${position.z}`);
+            const projectile = dimension.spawnEntity(entityId, position);
+
+            const dx = center.x - position.x;
+            const dy = center.y - position.y;
+            const dz = center.z - position.z;
+
+            const length = Math.sqrt(dx * dx + dy * dy + dz * dz);
+
+            if (length > 0) {
+                projectile.getComponent("minecraft:projectile")?.shoot({
+                    x: dx / length * speed,
+                    y: dy / length * speed,
+                    z: dz / length * speed
+                });
+            }
+        } catch (error) {
+            console.warn(`Spawn failed: ${error.stack ?? error}`);
+        }
+
+        spawned++;
+
+        if (spawned >= number) {
+            system.clearRun(intervalId);
+        }
+    }, delay);
+}

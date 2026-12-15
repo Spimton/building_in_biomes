@@ -47,7 +47,7 @@
 			},
 			"minecraft:physics": {},
 			"minecraft:projectile": {
-				"anchor": "middle",
+				"anchor": "eye_height",
 				"gravity": 0.05,
 				"hit_sound": "hit",
 				"offset": [

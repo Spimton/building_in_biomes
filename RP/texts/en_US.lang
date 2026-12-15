@@ -1486,6 +1486,7 @@ tile.spimton:tastevin.tooltip=§7Reveals beverages' effects
 
 
 
+
 entity.spimton:overgrown_archshaman.name=Overgrown Archshaman
 entity.spimton:fireball_spawner.name=Michael Bay
 entity.spimton:overgrown_skirmisher.name=Overgrown Skirmisher
@@ -1499,6 +1500,8 @@ entity.spimton:chill_horn.name=Warden's Echo
 entity.spimton:fireball_friendly.name=Michael Bay
 entity.spimton:fireball_friendly_bigg.name=Michael Bay
 entity.spimton:fireball_friendly_antigravity.name=Michael Bay
+entity.spimton:fireball_meteor.name=Meteor
+entity.spimton:fireball_unfriendly.name=Michael Bay
 entity.spimton:rune_fire.name=Fire Rune Placer
 entity.spimton:wraith.name=Wraith
 entity.spimton:craith.name=Craith
@@ -1599,6 +1602,8 @@ entity.spimton:weeperball_7_neo.name=Ultimate Michael Bomb
 entity.spimton:fist_of_the_north_star.name=Fist of the North Star
 entity.spimton:dedododo_dedadada_proj.name=Dedododo Dedadada
 entity.spimton:dedododo_dedadada.name=Dedododo Dedadada
+entity.spimton:arch_pillar.name=Arch Pillar
+entity.spimton:arch_pillar_bolt.name=Pillar Charge
 
 
 ##DISCS

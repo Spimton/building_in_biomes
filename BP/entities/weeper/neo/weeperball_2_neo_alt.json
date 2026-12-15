@@ -85,7 +85,7 @@
                 "gravity": 0,
                 "inertia": 0.9,
                 "liquid_inertia": 0.8,
-                "anchor": "middle",
+                "anchor": "eye_height",
                 "offset": [
                     0,
                     -0.1,
