@@ -108,6 +108,7 @@ world.afterEvents.itemStartUseOn.subscribe(data => {
 system.beforeEvents.startup.subscribe(initEv => {
     initEv.blockComponentRegistry.registerCustomComponent('spimton:forge_expire', {
         onTick(Eve) {
+            if (block.below().typeId == "spimton:bluestone_core" && Math.random() > 0.5) return;
             const block = Eve.block
             block.setType("spimton:alloy_forge")
         },
@@ -115,7 +116,7 @@ system.beforeEvents.startup.subscribe(initEv => {
             const player = ev.player
             const block = ev.block
             const state = block.permutation.getState("spimton:temp")
-            if (state != 0) {
+            if (state != 0 && block.below().typeId != "spimton:bluestone_core") {
                 player.setOnFire(5, true)
                 block.dimension.createExplosion(block.center(), 3, { breaksBlocks: false, causesFire: true })
             }

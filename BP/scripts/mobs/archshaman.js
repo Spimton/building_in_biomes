@@ -2,7 +2,7 @@ import { world, system, DimensionTypes, EntityProjectileComponent, CustomCommand
 import { ConfigEntity } from "../CONFIG.js";
 const ShamanConfig = ConfigEntity.archshamanConfig;
 import { shootAroundHead } from "./weeper.js";
-import { spawnSphereProjectiles } from "./projectiles.js";
+import { spawnSphereProjectiles, calculateFinalHpDamage } from "./projectiles.js";
 
 
 function distance(min, max) {
@@ -142,7 +142,8 @@ world.afterEvents.dataDrivenEntityTrigger.subscribe(data => {
                     const entitiestoFind = entity.dimension.getEntities({ location: entity.location, maxDistance: ShamanConfig.knockbackRange, excludeFamilies: ["spimton:archshaman", "inanimate"] });
                     for (const targeted of entitiestoFind) {
                         const healthC = targeted.getComponent("health").effectiveMax;
-                        targeted.applyDamage(ShamanConfig.knockbackDamage + healthC * ShamanConfig.knockbackHpDamage, { damagingEntity: entity, cause: "entityExplosion" });
+                        const hpDamage = healthC * ShamanConfig.knockbackHpDamage;
+                        targeted.applyDamage(calculateFinalHpDamage(ShamanConfig.knockbackDamage, hpDamage, ShamanConfig.maxHpDamageMultiplier), { damagingEntity: entity, cause: "entityExplosion" });
                         targeted.applyImpulse(KnockbackVector(entity, targeted, ShamanConfig.knockbackImpulse, ShamanConfig.knockbackRange, ShamanConfig.knockbackYImpulse))
                     }
                 }, 30)
@@ -256,3 +257,4 @@ system.afterEvents.scriptEventReceive.subscribe((event) => {
         getNumber("rotation", 0)
     );
 });
+

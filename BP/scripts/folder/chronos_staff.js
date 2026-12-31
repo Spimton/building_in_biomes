@@ -1822,18 +1822,16 @@ system.beforeEvents.startup.subscribe(initEvent => {
         onHitEntity: arg => {
             const hiter = arg.attackingEntity
             const hited = arg.hitEntity
-            hited.runCommand("execute if entity @s[family=undead] run tag @s add spimton:undead_check")
-            if (hited.hasTag("spimton:undead_check")) {
-                if (hiter?.isFalling) {
-                    hited.applyDamage(ConfigItems.silverSwordDamage * 1.5, { cause: "magic" })
-                    hited.dimension.spawnParticle("minecraft:trial_spawner_detection_ominous", hited.getHeadLocation())
-                }
-                else {
-                    hited.applyDamage(ConfigItems.silverSwordDamage, { cause: "magic" })
-                    hited.dimension.spawnParticle("minecraft:trial_spawner_detection_ominous", hited.getHeadLocation())
-                }
+            if (hited.getComponent("type_family").hasTypeFamily("undead")) {
+
+                hited.applyDamage(ConfigItems.silverSwordDamage, { cause: "override" })
+                hited.dimension.spawnParticle("minecraft:trial_spawner_detection_ominous", {
+                    x: hited.location.x,
+                    y: (hited.getHeadLocation().y + hited.location.y) / 2,
+                    z: hited.location.z
+                })
+
             }
-            hited.runCommand("execute if entity @s[family=undead] run tag @s remove spimton:undead_check")
 
 
 

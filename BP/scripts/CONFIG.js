@@ -102,7 +102,7 @@ export const ConfigItems = {
         eraseDamage: 66
     },
     krisMult: 30,
-    silverSwordDamage: 12,
+    silverSwordDamage: 4,
     darkenedSlicerMult: 0.9,
     blackKrisMult: 2.5,
     antiqueAllyHit: 0.35,
@@ -363,7 +363,8 @@ export const ConfigEntity = {
             projectileHitCount: 6
         },
         vizierStrafe: 0.66,
-        tntStrafe: 1.225
+        tntStrafe: 1.225,
+        maxHpDamageMultiplier: 3
 
 
 
@@ -387,6 +388,7 @@ export const ConfigEntity = {
             "void",
             "selfDestruct"
         ],
+        maxHpDamageMultiplier: 3
 
     },
     championConfig: {
@@ -405,7 +407,8 @@ export const ConfigEntity = {
         rangedSubtractionPerBlock: 1.225,
         meleeHpDamage: 0.1225,
         meleeBaseDamage: 16,
-        meleeAdditionalDamage: 2
+        meleeAdditionalDamage: 2,
+        maxHpDamageMultiplier: 3
 
     }
 }

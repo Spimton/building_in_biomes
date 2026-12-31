@@ -72,14 +72,14 @@
                     ]
                 },
                 "minecraft:timer": {
-                    "looping": false,
+                    "looping": true,
                     "time": [
                         12,
-                        24
+                        25
                     ],
                     "time_down_event": {
                         "target": "self",
-                        "event": "spimton:remove_ammo"
+                        "event": "spimton:check_ammo"
                     }
                 },
                 "minecraft:behavior.hurt_by_target": {
@@ -853,7 +853,8 @@
                         "spimton:purify_orb"
                     ]
                 }
-            }
+            },
+            "spimton:check_ammo": {}
         }
     }
 }

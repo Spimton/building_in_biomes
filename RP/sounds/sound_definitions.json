@@ -391,7 +391,7 @@
 		"mob.arch_pillar.activate": {
 			"sounds": [
 				{
-					"name": "sounds/mob/arch_pillar/arch_pillar_activate",
+					"name": "sounds/mob/arch_pillar/activate",
 					"load_on_low_memory": true,
 					"volume": 1,
 					"stream": false

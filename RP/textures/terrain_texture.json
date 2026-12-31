@@ -1755,6 +1755,12 @@
 		},
 		"spainting_back": {
 			"textures": "textures/blocks/spainting/spainting_back"
+		},
+		"bluestone_core_side": {
+			"textures": "textures/blocks/bluestone_core_side"
+		},
+		"bluestone_core_top": {
+			"textures": "textures/blocks/bluestone_core_top"
 		}
 	}
 }

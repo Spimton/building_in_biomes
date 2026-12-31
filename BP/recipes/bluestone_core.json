@@ -1,0 +1,32 @@
+{
+    "format_version": "1.21.100",
+    "minecraft:recipe_shaped": {
+        "description": {
+            "identifier": "spimton:bluestone_core"
+        },
+        "unlock": {
+            "context": "PlayerHasManyItems"
+        },
+        "assume_symmetry": true,
+        "pattern": [
+            "###",
+            "@@@",
+            "###"
+        ],
+        "key": {
+            "#": {
+                "item": "spimton:chiseled_polished_ominous_stone"
+            },
+            "@": {
+                "item": "spimton:bluestone_block"
+            }
+        },
+        "tags": [
+            "crafting_table"
+        ],
+        "result": {
+            "count": 4,
+            "item": "spimton:bluestone_core"
+        }
+    }
+}

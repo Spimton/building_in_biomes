@@ -667,6 +667,10 @@
 				"minecraft:mark_variant": {
 					"value": 2
 				},
+				"minecraft:boss": {
+					"hud_range": 55,
+					"name": "  §9Champion of Justice§r "
+				},
 				"minecraft:damage_sensor": {
 					"triggers": {
 						"cause": "fall",
@@ -1045,6 +1049,9 @@
 					"component_groups": [
 						"spimton:tyre"
 					]
+				},
+				"set_property": {
+					"spimton:has_armor": false
 				},
 				"add": {
 					"component_groups": [

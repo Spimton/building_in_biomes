@@ -1,6 +1,6 @@
 import { world, system, DimensionTypes, EquipmentSlot } from '@minecraft/server'
 import { ConfigEntity } from "../CONFIG.js";
-import { spiral, shootSpread } from "./projectiles.js";
+import { spiral, shootSpread, calculateFinalHpDamage } from "./projectiles.js";
 import { ChampConfig, resolveRangedDamage } from "./champion.js";
 import { dodgeProjectiles } from "./strafeScript.js";
 
@@ -387,8 +387,8 @@ world.afterEvents.dataDrivenEntityTrigger.subscribe(data => {
                     const dz = damagee.location.z - entity.location.z;
                     const dy = damagee.location.y - entity.location.y;
                     const distance = Math.hypot(dz, dx, dy);
-                    const damage = ((WeeperConfig.shockwaveBaseDamage + WeeperConfig.shockwaveDamageMultiplier * absorbed) / (1 + distance * WeeperConfig.shochwaveDistanceDamageModifier)) + damagee.getComponent("health").effectiveMax * WeeperConfig.shockwaveHpDamage;
-                    if (damage > 0) damagee.applyDamage(damage, { damagingEntity: entity, cause: "entityAttack" });
+                    const damage = ((WeeperConfig.shockwaveBaseDamage + WeeperConfig.shockwaveDamageMultiplier * absorbed) / (1 + distance * WeeperConfig.shochwaveDistanceDamageModifier));
+                    if (damage > 0) damagee.applyDamage(calculateFinalHpDamage(damage, damagee.getComponent("health").effectiveMax * WeeperConfig.shockwaveHpDamage, WeeperConfig.maxHpDamageMultiplier), { damagingEntity: entity, cause: "entityAttack" });
                     damagee.applyImpulse({
                         x: dx / distance * 1.997,
                         z: dz / distance * 1.997,

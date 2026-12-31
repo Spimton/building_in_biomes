@@ -610,11 +610,13 @@ system.afterEvents.scriptEventReceive.subscribe((data) => {
                     z: (entity.location.z - sourceEntity.location.z) / (viktor + 0.00001) * 4
                 });
                 let damage = ConfigEntity.championConfig.meleeBaseDamage;
+                let hpDamage = 0;
                 if (sourceEntity.typeId === "spimton:unbreakable_diamond") {
                     let hp = entity.getComponent("health").effectiveMax;
-                    damage += (hp * ConfigEntity.championConfig.meleeHpDamage + ConfigEntity.championConfig.meleeAdditionalDamage);
+                    damage += ConfigEntity.championConfig.meleeAdditionalDamage;
+                    hpDamage = (hp * ConfigEntity.championConfig.meleeHpDamage);
                 }
-                entity.applyDamage(damage, { damagingEntity: sourceEntity, cause: "entityAttack" })
+                entity.applyDamage(calculateFinalHpDamage(damage, hpDamage, ConfigEntity.championConfig.maxHpDamageMultiplier), { damagingEntity: sourceEntity, cause: "entityAttack" })
 
 
             }
@@ -1163,3 +1165,35 @@ export function spawnSphereProjectiles(
         }
     }, delay);
 }
+
+export function calculateFinalHpDamage(initialDamage, hpDamage, hpDamageCap) {
+    const checkHpDamage = hpDamage > initialDamage * hpDamageCap ? initialDamage * hpDamageCap : hpDamage;
+    return initialDamage + checkHpDamage;
+}
+
+
+/// bluestone golem
+world.afterEvents.dataDrivenEntityTrigger.subscribe(aaa => {
+    const { entity, eventId } = aaa;
+    if (entity.typeId == "spimton:bronze_golem") {
+        switch (eventId) {
+            case "spimton:check_ammo":
+                console.warn("checking ammo")
+                const location = entity.location
+                const blockBelow = entity.dimension.getBlock({
+                    x: Math.floor(location.x),
+                    y: Math.floor(location.y - 0.02),
+                    z: Math.floor(location.z)
+                });
+                console.warn(blockBelow.typeId)
+                if (!blockBelow) {
+                    entity.triggerEvent("spimton:remove_ammo")
+                    break;
+                }
+
+                if (blockBelow.typeId != "spimton:bluestone_core") entity.triggerEvent("spimton:remove_ammo");
+
+                break;
+        }
+    }
+})

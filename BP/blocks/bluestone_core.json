@@ -1,0 +1,25 @@
+{
+	"format_version": "1.21.130",
+	"minecraft:block": {
+		"description": {
+			"identifier": "spimton:bluestone_core",
+			"menu_category": {
+				"category": "construction"
+			}
+		},
+		"components": {
+			"minecraft:destructible_by_mining": {
+				"seconds_to_destroy": 5
+			},
+			"minecraft:destructible_by_explosion": {
+				"explosion_resistance": 10
+			},
+			"minecraft:map_color": "#000EA8",
+			"minecraft:light_dampening": 15,
+			"minecraft:light_emission": 5,
+			"tag:minecraft:is_pickaxe_item_destructible": {},
+			"tag:stone": {},
+			"tag:minecraft:iron_tier_destructible": {}
+		}
+	}
+}

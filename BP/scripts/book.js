@@ -79,7 +79,7 @@ function Sculpt(player) {
 }
 
 // Main Form
-function Book1(player) {
+/*function Book1(player) {
     let BookForme = new ActionFormData()
 
     BookForme.title("Building in Biomes Guide Book")
@@ -1113,4 +1113,4 @@ function Blocks_6_4(player) {
                 break
         }
     })
-}
+}*/

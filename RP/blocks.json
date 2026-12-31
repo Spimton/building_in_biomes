@@ -1970,6 +1970,14 @@
 		"sound": "stone",
 		"textures": "bluestone_block"
 	},
+	"spimton:bluestone_core": {
+		"sound": "stone",
+		"textures": {
+			"side": "bluestone_core_side",
+			"up": "bluestone_core_top",
+			"down": "chiseled_polished_ominous_stone"
+		}
+	},
 	"spimton:alloy_forge": {
 		"sound": "deepslate",
 		"textures": {

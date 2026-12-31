@@ -8,27 +8,31 @@
 				"default": "entity_alphatest"
 			},
 			"textures": {
-				"default": "textures/entity/chillgolem"
+				"default": "textures/entity/chillgolem_2"
 			},
 			"geometry": {
 				"default": "geometry.chillgolem"
 			},
 			"scripts": {
 				"scale": "0.9375",
+				"pre_animation": [
+					"variable.modified_tcos0 = Math.clamp(((Math.cos(query.modified_distance_moved * 13.5) * Math.min(query.modified_move_speed, 0.6) / variable.gliding_speed_value) * 25.0), -12.5, 12.5);"
+				],
 				"animate": [
-					"controller_general",
-					"controller_move",
-					"vindicator_attack"
+					"look_at_target",
+					"move_controller",
+					"arm_controller"
 				]
 			},
 			"animations": {
-				"general": "animation.chillgolem.general",
-				"look_at_target": "animation.common.look_at_target",
+				"walk": "animation.chillgolem.walk",
 				"move": "animation.chillgolem.move",
-				"vindicator_attack": "animation.chillgolem.attacc",
-				"celebrating": "animation.humanoid.celebrating",
-				"controller_general": "controller.animation.evoker.general",
-				"controller_move": "controller.animation.villager.move"
+				"walk_to_target": "animation.chillgolem.walk_to_target",
+				"move_to_target": "animation.chillgolem.move_to_target",
+				"attack": "animation.chillgolem.attack",
+				"look_at_target": "animation.common.look_at_target",
+				"move_controller": "controller.animation.iron_golem.move",
+				"arm_controller": "controller.animation.iron_golem.arm_movement"
 			},
 			"render_controllers": [
 				"controller.render.default"

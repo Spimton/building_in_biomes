@@ -60,6 +60,31 @@
 					"delay": 2
 				}
 			},
+			"spimton:melee_check": {
+				"minecraft:entity_sensor": {
+					"relative_range": true,
+					"subsensors": [
+						{
+							"event": "spimton:melee",
+							"cooldown": 1.997,
+							"minimum_count": 1,
+							"event_filters": {
+								"test": "target_distance",
+								"subject": "self",
+								"operator": "<=",
+								"value": 3
+							},
+							"y_offset": 0,
+							"maximum_count": -1,
+							"range": [
+								3,
+								3
+							],
+							"require_all": false
+						}
+					]
+				}
+			},
 			"spimton:rangedtesla_1": {
 				"minecraft:mark_variant": {
 					"value": 1
@@ -915,7 +940,8 @@
 								"weight": 2,
 								"add": {
 									"component_groups": [
-										"spimton:hammertime"
+										"spimton:hammertime",
+										"spimton:melee_check"
 									]
 								},
 								"queue_command": {
@@ -1012,7 +1038,8 @@
 								"weight": 2,
 								"add": {
 									"component_groups": [
-										"spimton:heavensfallingdown"
+										"spimton:heavensfallingdown",
+										"spimton:melee_check"
 									]
 								},
 								"set_property": {
@@ -1079,7 +1106,8 @@
 								"weight": 1,
 								"add": {
 									"component_groups": [
-										"spimton:heavensfallingdown_b"
+										"spimton:heavensfallingdown_b",
+										"spimton:melee_check"
 									]
 								},
 								"queue_command": {
@@ -1104,7 +1132,8 @@
 								"weight": 2,
 								"add": {
 									"component_groups": [
-										"spimton:summoner_deathlier"
+										"spimton:summoner_deathlier",
+										"spimton:melee_check"
 									]
 								},
 								"filters": {
@@ -1191,7 +1220,8 @@
 								"weight": 2,
 								"add": {
 									"component_groups": [
-										"spimton:hammertime"
+										"spimton:hammertime",
+										"spimton:melee_check"
 									]
 								},
 								"queue_command": {
@@ -1253,7 +1283,8 @@
 								"weight": 2,
 								"add": {
 									"component_groups": [
-										"spimton:summoner_deathlier_b"
+										"spimton:summoner_deathlier_b",
+										"spimton:melee_check"
 									]
 								},
 								"filters": {
@@ -1298,6 +1329,7 @@
 				},
 				"remove": {
 					"component_groups": [
+						"spimton:melee_check",
 						"spimton:dedododo_dedadada",
 						"spimton:minefield",
 						"spimton:summoner_deathlier",
@@ -1350,6 +1382,7 @@
 				},
 				"remove": {
 					"component_groups": [
+						"spimton:melee_check",
 						"spimton:dedododo_dedadada",
 						"spimton:summoner_deathlier",
 						"spimton:summoner_deathlier_b",
